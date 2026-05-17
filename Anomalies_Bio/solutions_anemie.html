@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Anémie - Maladie Rénale Chronique</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Gestion de l'anémie liée à la Maladie Rénale Chronique</h1>
+</header>
+
+<section>
+    <p>Recommandations de la HAS 2023 :</p>
+
+    <div class="medication-category">
+        <h3>Objectifs</h3>
+        <p>Hémoglobine entre 10 et 12 g/dL </p>
+        <p>Anémie normochrome normocytaire arégénérative</p>
+        <p> Corriger dans un premier lieu une carence martiale, en folate ou vitamine B12, éliminer une dysméylopoïèse, une hémolyse, une dysthyroïdie...</p>
+       <p> Utilisation des agents stimulant l'erythropoïèse, prescription par médecin hospitalier ou de centre de dialyse</p>
+       <button id="carencemartiale" onclick="window.location.assign('solutions_ferritine.html')">
+                Aide à la Correction d'une carence martiale
+            </button>
+        <button id="B9B12" onclick="window.location.assign('solutions_vitD.html')">
+                Aide à la Correction d'une carence vitamine B9 ou B12
+            </button>
+             </div>      
+             
+    <div class="medication-category">
+    <h3>Agents stimulants l'erythropoïèse</h3>
+     <p>Pourquoi corriger : Eviter les transfusions et l'hypertrophie ventriculaire gauche induite par l'anémie chronique.</p>
+    <p>Deux classes médicamenteuse possibles : EPO (IV) et agonsites du HIF (Facteur induit par l'hypoxie) ( Per os) : Roxadustat</p>
+    <p>Introduction par néphrologue uniquement</p>
+    <p>Surveillance accrue de la pression artérielle lors de l'instauration</p>
+    <p>L'élévation de l'hémoglobine  doit rester inférieure à 2g par mois</p>
+     </div>           
+
+     <div class="medication-category">
+        <h3>Transfusions</h3>
+        <p>Eviter les transfusions : risque d'allo-immunisation, diminution des chances de compatibilité d'une éventuelle greffe</p>
+        <p>Si transfusion chez patient sur ou susceptible d'être sur liste de greffe : Anticorps anti-HLA à 2 et 4 semaines</p>
+         </div>     
+</section>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        max-width: 800px;
+    }
+    header, footer {
+        text-align: center;
+        background-color: darkgreen;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+    }
+    .medication-category {
+        margin: 15px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    .medication-category h3 {
+        color: darkgreen;
+    }
+</style>
+
+</body>
+</html>

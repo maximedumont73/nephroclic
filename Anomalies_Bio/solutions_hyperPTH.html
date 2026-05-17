@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prise en charge de l'Hyperparathyroïdie - Maladie Rénale Chronique</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Prise en charge de l'Hyperparathyroïdie en Cas de Maladie Rénale Chronique</h1>
+</header>
+
+<section>
+    <p>Recommandations de la HAS 2023 :</p>
+
+<div class="medication-category">
+        <h3>Objectifs Biologiques</h3>
+        <p>Maintenir la PTH dans une fourchette cible adaptée au stade de maladie rénale chronique. </p>
+        <p>Objectif de concentration inférieure à deux fois la normale</p>
+    </div>
+
+    <div class="medication-category">
+        <h3>A savoir</h3>
+        <p>Une augmentation légère de la PTH témoigne d'une réaction appropriée à la baisse de la fonction rénale</p>
+        <p>Altération de l'excrétion de phosphate et de la production de vitamine D entrainent une hypocalcémie.</p>
+        <p>Hypocalcémie qui entraine une hyperparathyroïdie secondaire.</p>
+        <p>Attention : si calcémie élevée penser hyperparathyroïdie primaire.</p>
+         </div>
+
+    <div class="medication-category">
+        <h3>Symptômes</h3>
+        <p>Les patients peuvent présenter des douleurs osseuses, une faiblesse musculaire, des fractures osseuses spontanées, et une fatigue. Dans les cas avancés, cela peut entraîner des déformations osseuses et des complications cardiovasculaires.</p>
+    </div>
+
+    <div class="medication-category">
+        <h3>Traitement</h3>
+        <p>Traiter uniquement si augmentation persistante et progressive </p>
+        <p>Les options de traitement incluent :</p>
+        <ul>
+            <li><strong>Supplémentation en Vitamine D</strong> : utilisation de cholecalciferol.</li>
+            <button id="VitDcorrection" onclick="window.location.assign('solutions_vitD.html')">
+                Aide à la Correction d'un déficit en vitamine D
+            </button>
+            <li><strong>Chélateurs du Phosphore</strong> : pour réduire l'hyperphosphatémie, qui stimule la sécrétion de PTH, priilégier les chélateurs non calciques à prendre PENDANT Les repas.</li>
+            <button id="Hyperphocorrection" onclick="window.location.assign('solutions_hyperphosphatemie.html')">
+                Aide à la Correction d'une hyperphosphatémie
+            </button>
+            <li>Puis, le plus souvent pour les patients dyalisés : possibilité de parathyroïdectomie ou d'utilisation de calcimimétiques.</li>
+        </ul>
+    </div>
+
+</section>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        max-width: 800px;
+    }
+    header, footer {
+        text-align: center;
+        background-color: darkgreen;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+    }
+    .medication-category {
+        margin: 15px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    .medication-category h3 {
+        color: darkgreen;
+    }
+</style>
+
+</body>
+</html>

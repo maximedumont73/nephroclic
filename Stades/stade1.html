@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maladie Rénale - Stade 1</title>
+
+<style>
+
+/* ===== RESET SIMPLE ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, darkgreen, #0b6b0b);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* ===== CONTENEUR PRINCIPAL ===== */
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* ===== CARTES ===== */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* ===== MENU DÉROULANT ===== */
+details {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #0b6b0b;
+}
+
+summary {
+    background-color: #0b6b0b;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+summary:hover {
+    background-color: #095a09;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "▼";
+    position: absolute;
+    right: 20px;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+details ul {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    background-color: #f9f9f9;
+}
+
+/* ===== TITRES ===== */
+h2, h3, h4 {
+    color: darkgreen;
+    margin-top: 0;
+}
+
+/* ===== ONGLET ===== */
+.tabs {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background: #e0e0e0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab:hover {
+    background: #cfcfcf;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.active-content {
+    display: block;
+}
+
+/* ===== BOUTONS ALERTES ===== */
+.alert-button {
+    display: none;
+    background-color: #ffe5e5;
+    border-left: 6px solid #d8000c;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.alert-button:hover {
+    background-color: #ffd6d6;
+}
+
+/* ===== LISTES ===== */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Maladie Rénale Chronique – Stade 1</h1>
+</header>
+
+<div class="container">
+
+<!-- INDICATIONS -->
+<div class="card">
+<details>
+<summary>INDICATIONS DE DÉPISTAGE</summary>
+<ul>
+<li>Diabète</li>
+<li>Hypertension artérielle</li>
+<li>Maladie cardio-vasculaire</li>
+<li>Antécédents familiaux de MRC</li>
+<li>Maladie systémique (ex : lupus)</li>
+<li>Obésité</li>
+<li>PKRAD</li>
+<li>Antécédent d’insuffisance rénale aiguë</li>
+<li>Âge avancé / facteurs ethniques</li>
+</ul>
+</details>
+</div>
+
+<!-- SURVEILLANCE -->
+<div class="card">
+<h3>Surveillance biologique</h3>
+
+<div class="tabs">
+<div class="tab" onclick="showTab('annuel')">Suivi Annuel</div>
+</div>
+
+<div id="annuel" class="tab-content">
+<ul>
+<li>Créatinine + DFG</li>
+<li>Rapport albuminurie / créatininurie</li>
+<li>Exploration anomalie lipidique</li>
+<li>Glycémie à jeun</li>
+</ul>
+</div>
+</div>
+
+<!-- ALERTES -->
+<div class="card">
+<h3>Anomalies biologiques</h3>
+
+<button id="alertTAButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hypertension.html')">
+Pression artérielle non contrôlée
+</button>
+
+<button id="alertTTTButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hypertension.html')">
+Indication d'inhibiteur du SRA à dose maximale tolérée
+</button>
+
+<button id="alertHyperKButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hyperkaliemie.html')">
+Hyperkaliémie détectée
+</button>
+
+<button id="alertISGLT2Button" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_TTT.html')">
+Indication d’initiation ISGLT2
+</button>
+
+</div>
+
+<!-- MESURES -->
+<div class="card">
+<h3>Mesures de protection générales</h3>
+<ul>
+<li>Objectif tensionnel ≈ 125/75 mmHg (automesure)</li>
+<li>Apports en chlorure de sodium &lt; 5-6g/jour</li>
+<li>Éviter médicaments néphrotoxiques</li>
+<li>Apport protéique ≈ 1,3 g/kg/j</li>
+<li>Arrêt du tabac</li>
+<li>Activité physique régulière</li>
+</ul>
+</div>
+
+</div>
+
+<script>
+
+function showTab(tabId) {
+document.querySelectorAll('.tab-content').forEach(content =>
+content.classList.remove('active-content'));
+document.getElementById(tabId).classList.add('active-content');
+}
+
+// Paramètres URL
+const urlParams = new URLSearchParams(window.location.search);
+const systolique = parseInt(urlParams.get('TAS'));
+const diastolique = parseInt(urlParams.get('TAD'));
+const k = parseFloat(urlParams.get('K'));
+const dfg = parseFloat(urlParams.get('DFG')) || 0;
+const rac = parseFloat(urlParams.get('RAC')) || 0;
+const dt2 = urlParams.get('DT2') === 'oui';
+
+if (systolique > 140 || diastolique > 90)
+document.getElementById('alertTAButton').style.display = 'block';
+
+if (k > 5.5)
+document.getElementById('alertHyperKButton').style.display = 'block';
+
+if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30))
+document.getElementById('alertISGLT2Button').style.display = 'block';
+
+if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30))
+document.getElementById('alertTTTButton').style.display = 'block';
+
+if (RAC >= 30)
+document.getElementById('alertHyperKButton').style.display = 'block';
+
+</script>
+
+</body>
+</html>

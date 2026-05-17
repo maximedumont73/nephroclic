@@ -1,0 +1,82 @@
+/* Général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f4f4f9;
+    text-align: center;
+}
+
+/* Section principale */
+section.top-page {
+    background: url("../images/Fond.jfif") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* En-tête */
+header {
+    display: flex;
+    align-items: center;
+    background-color: darkgreen;
+    padding: 15px;
+    width: 100%;
+}
+
+header img {
+    width: 120px;
+    height: auto;
+    margin-right: 20px;
+}
+
+header h2 {
+    color: #fff;
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+/* Slogan */
+.landing-page {
+    max-width: 600px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slogan {
+    font-size: 24px;
+    color: #004400;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+/* Bouton */
+.button {
+    padding: 15px 40px;
+    background-color: darkgreen;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #006600;
+}
+
+.button:active {
+    background-color: #004d00;
+}
+

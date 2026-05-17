@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Régime alimentaire MRC - Version médecin</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+header {
+    background: #1b5e20;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+}
+
+.accordion {
+    background: #1b5e20;
+    color: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    position: relative;
+}
+
+.accordion::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+}
+
+.accordion.active::after {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.box {
+    background: #e8f5e9;
+    padding: 15px;
+}
+
+ul {
+    padding-left: 20px;
+    list-style-position: inside;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.button {
+    display: block;
+    margin: 20px auto;
+    background: #2e7d32;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Régime alimentaire en MRC (KDIGO 2024) - Version médecin</h1>
+</header>
+
+<section>
+
+<div class="accordion">Règles générales</div>
+<div class="accordion-content">
+<div class="box">
+<ul>
+<li>Privilégier aliments d’origine végétale aux aliments d’origine animale : à montré un ralentissement de progression de la MRC</li>
+<li>Régime méditerranéen recommandé</li>
+<li>Proposer un suivi diététique </li>
+<li>Éviction aliments ultra-transformés : sodas, fast-foods, chips, pâtisseries, plats congelés. </li>
+</ul>
+</div>
+</div>
+
+<div class="accordion">Réduire la consommation de <strong>Sel</strong></div>
+<div class="accordion-content">
+<div class="box">
+<ul>
+<li><strong>Objectif :</strong> &lt; 5–6 g/j</li>
+<li>Réduit de manière significative la pression artérielle et la dégradation de la fonction rénale.</li>
+<li>Ne pas resaler à table et réduire progressivement la quantité de sel de cuisson.</li>
+<li>Faible teneur en sel sur les étiquettes (&lt;0,3g/100g)</li>
+<li>Éviter produits transformés, les charcuteries, fromages affinés, biscuits apéritifs, conserves, bouillons cubes.</li>
+</ul>
+</div>
+</div>
+
+<div class="accordion">Consommation raisonnée de <strong>Protéines</strong></div>
+<div class="accordion-content">
+<div class="box">
+<ul>
+<li><strong>Objectif :</strong> 0,8 g/kg/j, calculer dose totale journalière au patient</li>
+<li>Éviter les régimes hyperprotéinés.</li>
+<li>Attention dénutrition : ne pas inciter à un régime pauvre en protéines.</li>
+<li>100g de viande contient environ 25g de protéines / 1 œufs contient 6 à 8g de protéines</li>
+<li>250ml de lait = 8-10g de protéines / une portion de fromage environ 6-8g</li>
+<li>100g de Légumineuses, haricots secs, noix = 7-10 grammes de protéines </li>
+<li>Patient avec MRC sévère et régime végétalien strict : avis néphrologique pour discuter introduction d'acides aminés.</li>
+</ul>
+</div>
+</div>
+
+<div class="accordion">Phosphore</div>
+<div class="accordion-content">
+<div class="box">
+<ul>
+<li>Le phosphate est issu du phosphore alimentaire, l’hyperphosphatémie est à risque de troubles du métabolisme osseux. </li>
+<li>Principalement dans aliments transformés : sodas, plats préparés, chips...</li>
+<li>Éducation alimentaire primordiale : cuisine maison et alimentation naturelle.</li>
+</ul>
+</div>
+</div>
+
+<div class="accordion">Potassium</div>
+<div class="accordion-content">
+<div class="box">
+<ul>
+<li>Pas de restriction si DFG &gt; > 60ml/min/1.73m2</li>
+<li>Difficultés à éliminés les pools de potassium consommés, donc fractionner les apports. </li>
+<li>Attention aux régimes pauvres en fruits et légumes frais car importants pour le transit, la constipation constitue un facteur de risque d’hyperkaliémie</li>
+<li>Eviter les aliments transformés, les jus de fruits, fruits secs, les substituts au sel : taux d’absorption de potassium > légumes frais</li>
+<li>Cuisson à l'eau : diminution de la teneur en potassium de certains aliments.</li>
+<li>Conservation : privilégier congelé plutôt que conserve ou déshydraté.</li>
+</ul>
+</div>
+</div>
+
+</section>
+
+<button class="button" onclick="window.open('../images/Régime_alimentaire_version_patient_final.pdf')">
+📄 Télécharger version patient
+</button>
+
+<script>
+document.querySelectorAll(".accordion").forEach(acc => {
+    acc.addEventListener("click", () => {
+        acc.classList.toggle("active");
+        let content = acc.nextElementSibling;
+        content.style.maxHeight ? content.style.maxHeight = null : content.style.maxHeight = content.scrollHeight + "px";
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Hypertension - Maladie Rénale Chronique</title>
+    <style>
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            background-color: #1b5e20;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+        }
+
+        section h2 {
+            color: #1b5e20;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        section p {
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== RECOMMANDATIONS GENERALES ===== */
+        .medication-category {
+            background-color: #e8f5e9;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .medication-category h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        /* ===== MENU DERROULANT ===== */
+        .accordion {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            padding: 15px 20px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .accordion::after {
+            content: '\25BC'; /* flèche vers le bas */
+            font-size: 14px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: 0.3s;
+        }
+
+        .accordion.active::after {
+            transform: translateY(-50%) rotate(180deg); /* flèche vers le haut */
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ccc;
+            padding: 0 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .accordion-content p {
+            margin: 10px 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            background-color: #1b5e20;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        footer a {
+            color: #a5d6a7;
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            section {
+                padding: 0 10px;
+            }
+
+            .accordion {
+                padding: 12px 15px;
+            }
+
+            .accordion-content {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gestion de l'Hypertension en Cas de Maladie Rénale Chronique</h1>
+    </header>
+
+    <section>
+
+        <!-- Recommandations générales -->
+        <div class="accordion">Objectifs</div>
+        <div class="accordion-content">
+            <p>Objectifs de recommandations Européennes < 130/80mmHg en cabinet et < 125/75mmHg en automesure tensionnelle au domicile.</p>
+            <p>Thérapie de réduction moins intense si fragilité, risque de chute ou de fracture, hypotension orthostatique, espérance de vie très limitée.</p>
+            <p>Thérapie de réduction plus intense en cas d'albuminurie significative.</p>
+        </div>
+
+        <div class="medication-category">
+            <h3>Stratégies de traitement possibles</h3>
+            <p>Privilégier les traitements combinés (amélioration de l'observance).</p>
+            <p>Privilégier les traitements avec longue durée d'action.</p>
+            <p>Première intention sujet caucasien : Inhibiteur du SRAA : IEC ou ARA2 + Inhibiteur calcique ou thiazidiques.</p>
+            <p>Première intention sujet afro-antillais ou > 75 ans : Inhibiteur calcique + Thiazidique.</p>
+            <p>Contrôle insuffisant : trithérapie fixe (TRIPLIXAM avec Perindopril/Indapamide/Amlodipine seule remboursée par l'Assurance Maladie).</p>
+        </div>
+
+        <div class="medication-category">
+            <h3>Restriction sodée</h3>
+            <p>Le régime alimentaire a pour cible une consommation inférieure à 5-6g de chlorure de sodium par jour en cas de maladie rénale chronique.</p>
+        </div>
+
+        <!-- ACCORDIONS CLASSES THERAPEUTIQUES -->
+        <div class="accordion">1. Inhibiteurs de l'Enzyme de Conversion (IEC) / ARA II</div>
+        <div class="accordion-content">
+            <p>Recommandé comme première ligne de traitement. Prescription à la dose maximale tolérée dans le cadre de la MRC.</p>
+            <p>Contrôle kaliémie et créatinine entre 2 et 4 semaines (si DFG très altéré rapprocher à 1 ou 2 semaines). Arrêt si majoration de créatinine > 30%.</p>
+            <p>Pas de contre-indication à continuer si évolution du DFG < 30ml/min. Ne pas associer différentes classes d'inhibiteur du SRA.</p>
+            <p>Suspendre temporairement en cas d'hypovolémie : déshydratation extra-cellulaire, diarrhées, sepsis...</p>
+        </div>
+
+        <div class="accordion">2. Diurétiques</div>
+        <div class="accordion-content">
+            <p>Les diurétiques thiazidiques sont recommandés pour les patients dont le DFG est supérieur à 30 ml/min/1,73 m². Si DFG < 30 ml/min/1,73 m², préférer les diurétiques de l'anse (Furosémide).</p>
+            <p>Les diurétiques thiazidiques sont les plus pourvoyeurs d'hypokaliémie.</p>
+             <p>Suspendre temporairement en cas d'hypovolémie : déshydratation extra-cellulaire, diarrhées, sepsis...</p>
+        </div>
+
+        <div class="accordion">3. Bloqueurs des Canaux Calciques</div>
+        <div class="accordion-content">
+            <p>Les dihydropyridines peuvent être utilisés en association avec les IEC ou les ARA II.</p>
+            <p>Effets indésirables fréquents : Céphalées, bouffées vasomotrices, oedèms périphériques, tachycardie, palpitations</p>
+            <p>Précaution d'usage : Lercanidipine contre-indiquée si DFG < 30ml/min/1.73m2, pas de contre-indication pour les autres car métabolisme hépatique</p>
+        </div>
+
+        <div class="accordion">4. Antialdostérone (Spironolactone)</div>
+        <div class="accordion-content">
+            <p>Peut être utilisé si pression artérielle non contrôlée par les traitements de première et seconde lignes.</p>
+            <p>Peut être utilisé en cas d'hypokaliémie iatrogène à la place des diurétiques.</p>
+            <p>Dose initiale est de 50 mg par jour.</p>
+            <p>Possibilité de majorer à 75mg puis 100 mg par jour par pallier de 6-8 semaines de traitement.</p>
+            <p>surveillance du ionogramme et de la fonction rénale lors de l'introduction et des augmentations posologiques.</p>
+            <p>Contre-indication en cas de DFG < 30 ml/min/1.73m2</p>
+            <p>Effets indésirables très fréquents : Hyperkaliémie</p>
+            <p>Effets indésirables fréquents : Nausées, malaises, spasmes musculaires, IRA, vertiges, gynécomastie, douleurs mammaires, prurit, érutpion cutanée</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Pour en savoir plus, consultez les <a href="https://www.has-sante.fr/jcms/c_2926783/fr/hypertension-arterielle-essentielle-de-l-adulte" target="_blank">recommandations de la HAS</a> et celles du <a href="https://kdigo.org" target="_blank">KDIGO</a>.</p>
+        <p>Liste de la gestion de chaque traitement disponible sur la <a href="https://base-donnees-publique.medicaments.gouv.fr/" target="_blank">base de données publiques des médicaments</a></p>
+    </footer>
+
+    <script>
+        // Gestion des accordions
+        const accordions = document.querySelectorAll('.accordion');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', () => {
+                acc.classList.toggle('active');
+                const content = acc.nextElementSibling;
+                if (acc.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

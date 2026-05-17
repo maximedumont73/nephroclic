@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médicaments néphrotoxiques et néphroactifs</title>
+
+```
+<style>
+    /* ===== BASE ===== */
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+        text-align: center;
+        background-color: #1b5e20;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    /* ===== SECTION ===== */
+    section {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    /* ===== ACCORDION ===== */
+    .accordion {
+        background-color: #1b5e20;
+        color: white;
+        border-radius: 10px;
+        margin: 15px 0;
+        padding: 15px 20px;
+        cursor: pointer;
+        position: relative;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .accordion:hover {
+        background-color: #2e7d32;
+    }
+
+    .accordion::after {
+        content: '\25BC';
+        position: absolute;
+        right: 20px;
+        transition: 0.3s;
+    }
+
+    .accordion.active::after {
+        transform: rotate(180deg);
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    /* ===== CONTENT BOX ===== */
+    .medication-category {
+        background-color: #e8f5e9;
+        border-radius: 0 0 10px 10px;
+        padding: 15px 20px;
+    }
+
+    .medication-category p {
+        margin: 10px 0;
+        line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        text-align: center;
+        background-color: #1b5e20;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    footer a {
+        color: #a5d6a7;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        body {
+            padding: 10px;
+        }
+
+        .accordion {
+            padding: 12px 15px;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<header>
+    <h1>Médicaments néphrotoxiques et néphroactifs</h1>
+</header>
+
+<section>
+
+```
+<!-- NEPHROTOXIQUES -->
+<div class="accordion">Néphrotoxiques</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Médicament susceptible d'endommager directement les structures rénales de manière aigue ou chronique.</p>
+        <p><strong>Contre-indication absolue :</strong></p>
+        <p>AINS (ibuprofène / kétoprofène) : vasoconstriction rénale ou néphrite immuno-allergique.</p>
+        <p><strong>Précautions d'usage :</strong></p>
+        <p>Antibiotiques (Aminosides / Vancomycine / Cotrimoxazole) : toxicité tubulaire.</p>
+        <p>Antibiotiques immuno-allergiques (pénicillines, fluoroquinolones, rifampicine...)</p>
+        <p>Lithium (surveillance lithémie), chimiothérapies (sels de platine...)</p>
+        <p>Produits de contraste iodés : non néphrotoxiques aux usages actuels.</p>
+        <a href="https://www.omedit-paysdelaloire.fr/wp-content/uploads/2021/06/20241118_ATB-et-IR_version-ETS_V2.2.pdf" target="_blank">Guide adaptation antibiotiques</a>
+    </div>
+</div>
+
+<!-- NEPHROACTIFS -->
+<div class="accordion">Néphroactifs</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Molécules agissant sur la perfusion rénale :</p>
+        <p>IEC / ARA2 : néphroprotecteurs, surveiller DFG et kaliémie, arrêt temporaire si hypovolémie.</p>
+        <p>Diurétiques : surveillance hydratation et ionogramme.</p>
+        <p>iSGLT2 : néphroprotecteurs, arrêt temporaire si hypovolémie, chirurgie.</p>
+    </div>
+</div>
+
+
+<!-- METFORMINE -->
+<div class="accordion">Cas particulier : Metformine</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Ni néphrotoxique ni néphroactif mais :</p>
+        <p>DFG > 60 → 3000 mg/j</p>
+        <p>DFG 45–59 → 2000 mg/j</p>
+        <p>DFG 30–44 → 1000 mg/j</p>
+        <p>DFG < 30 → contre-indication</p>
+        <p>Risque d’acidose lactique en cas d’IRA.</p>
+    </div>
+</div>
+
+<!-- injection de PDCi -->
+<div class="accordion">Produits de contraste</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p><strong>Produits de contraste iodés :</strong></p>
+        <p>L’altération du DFG, quelle que soit sa sévérité, ne constitue pas en soi une contre-indication formelle  à l’injection de produits de contraste iodés si celle-ci s’avère indispensable et non substituable par une autre technique</p>
+        <p>Précautions : </p>
+        <p>Si DFG < 45ml/min/1.73m2 : avoir un DFG de moins de deux semaines.</p>
+        <p>Si DFG < 30ml/min/1.73m2 : avoir un DFG de moins d'une semaine.</p>
+        <p>Interruption des traitements néphroactifs et néphrotoxiques avant la procédure.</p>
+        <p>Assurer une bonne hydratation salée 12 h avant, durant et 12 h après la  procédure.</p>
+        <p>Controle de la fonction rénale entre 48 et 96 heures : ne réintroduire les traitements néphroactifs et la Metformine uniquement en l'absence de dégradation de la fonction rénale.</p>
+
+        <p><strong>Produits de contratse gadolinés</strong></p>
+        <p>Pas de précaution particulière</p>
+        <p>Renseigner le dernier DFG connu (intérêt pour le choix du PDC gadoliné utilisé)</p>
+
+    </div>
+</div>
+
+<!-- DESHYDRATATION -->
+<div class="accordion">Déshydratation / Hypovolémie</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Adapter ou suspendre de manière temporaire :</p>
+        <p>IEC / ARA2 / iSGLT2 / diurétiques thiazidiques / Diurériques de l'anse / Anti-aldostérone : majoration du risque d’IRA.</p>
+        <p>Metformine : risque d’acidose lactique en cas d'IRA.</p>
+    </div>
+</div>
+
+<!-- ANTALGIE -->
+<div class="accordion">Antalgie</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Pas d’AINS (toutes formes) surtout si DFG < 60 et présence de traitements de néphroactifs dans l'ordonnance.</p>
+        <p>Paracétamol en première intention.</p>
+        <p>Opioïdes à faible dose si besoin (démarrer à moins de 1mg/kg/j en deux prises), risque d'accumulation et surrisque de iatrogénie.</p>
+        <p>Acupan : pas de contre-indication absolue mais prudence si DFG < 30, risque d'accumulation et surrisque de iatrogénie.</p>
+    </div>
+</div>
+
+<!-- GOUTTE -->
+<div class="accordion">Crise de goutte</div>
+<div class="accordion-content">
+    <div class="medication-category">
+        <p>Régime : limiter alcool, viande, sodas.</p>
+        <p>Colchicine si DFG 30–60 : dose réduite (1mg le premier jour puis 0,5mg/j).</p>
+        <p>DFG < 30 : utilisation prudente à faible dose (0,5mg/j)</p>
+        <p>Alternative : corticoïdes.</p>
+        <p>Pas d’AINS.</p>
+
+        <button onclick="window.location.assign('solutions_acide_urique.html')">
+            Traitement hypo-uricémiant ?
+        </button>
+    </div>
+</div>
+```
+
+</section>
+
+<footer>
+    <p>Pour en savoir plus, consultez le <a href="https://www.vidal.fr" target="_blank">VIDAL</a>.</p>
+</footer>
+
+<script>
+    const accordions = document.querySelectorAll('.accordion');
+
+    accordions.forEach(acc => {
+        acc.addEventListener('click', () => {
+            acc.classList.toggle('active');
+            const content = acc.nextElementSibling;
+
+            if (acc.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

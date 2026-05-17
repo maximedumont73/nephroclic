@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traiter une maladie rénale chronique</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+header {
+    background-color: darkgreen;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Boutons titres */
+.toggle-btn {
+    width: 100%;
+    background-color: #f2f2f2;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: background-color 0.3s;
+}
+
+.toggle-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Contenu masqué par défaut */
+.content {
+    display: none;
+    padding: 10px 15px;
+    background-color: #fafafa;
+    border-left: 4px solid darkgreen;
+    margin-bottom: 20px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.alert-button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.alert-button:hover {
+    background-color: #005bb5;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Traiter une maladie rénale chronique</h1>
+</header>
+
+<main>
+
+<!-- SECTION 1 -->
+<button class="toggle-btn">Faire le diagnostic</button>
+<div class="content">
+    <p>Anomalie biologique correspondant aux marqueurs de maladie rénale, présente depuis plus de trois mois.</p>
+    <p>Faire une imagerie rénale au diagnostic</p>
+    <p><strong>Diagnostic étiologique :</strong></p>
+    <p>- Principales étiologies : diabète et hypertension artérielle.</p>
+    <p>- Interrogatoire à la recherche d'une pathologie auto-immune, héréditaire, antécedent familial de dialyse </p>
+</div>
+
+<!-- SECTION 2 -->
+<button class="toggle-btn">Comprendre le traitement de la maladie rénale chronique</button>
+<div class="content">
+    <p>Le traitement de la maladie rénale chronique (MRC) vise à :</p>
+    <p>- ralentir la progression de la maladie.</p>
+    <p>- gérer les symptômes.</p>
+    <p>- dépister et réduire les risques de complications.</p>
+    <p>Les stratégies varient selon le stade et la condition générale du patient.</p>
+</div>
+
+<!-- SECTION 3 -->
+<button class="toggle-btn">Mesures de néphroprotection et aide à la prescription de glifozines</button>
+<div class="content">
+    <ul>
+        <li><strong>Mode de vie :</strong> réduction du sel, alimentation équilibrée, exercice, arrêt du tabac.</li>
+        <li><strong>Contrôle de la pression artérielle :</strong> IEC, ARAII, réduction de la protéinurie.</li>
+    </ul>
+
+    <button class="alert-button" onclick="window.location.assign('../Anomalies_Bio/solutions_hypertension.html')">
+        Aide à la prescription des traitements de l'hypertension et de la protéinurie
+    </button>
+
+    <ul>
+        <li><strong>Contrôle des facteurs de risque cardio-vasculaires :</strong> dyslipidémie, diabète, tabac...</li>
+    </ul>
+
+    <h3>Inhibiteurs de SGLT2 (Glifozines)</h3>
+    <p>Avantages rénaux et cardiovasculaires avec ou sans diabète.</p>
+    <p>Effets indésirables : risque de cétose (jeûne prolongé, chirurgie, maladie critique), infections urinaires.</p>
+    <p>Maintenir si DFG &lt; 20 ml/min/1.73m² mais ne pas introduire.</p>
+</div>
+
+<!-- SECTION 4 -->
+<button class="toggle-btn">Prise en charge des complications</button>
+<div class="content">
+    <ul>
+        <li><strong>Surveillance régulière :</strong> bilans sanguins et urinaires adaptés à la sévérité.</li>
+        <li>Traitement de l'anémie, hyperkaliémie, troubles osseux...</li>
+        <li><strong>Calendrier vaccinal similaire aux plus de 65 ans</strong> (grippe saisonnière, COVID, pneumocoque, hépatite B, VZV)</li>
+    </ul>
+</div>
+
+<!-- SECTION 5 -->
+<button class="toggle-btn">Importance d'un suivi médical régulier</button>
+<div class="content">
+    <p>Un suivi régulier permet d'ajuster le traitement et de surveiller l'évolution de la fonction rénale.</p>
+</div>
+
+</main>
+
+<script>
+// Script pour ouvrir/fermer les sections
+const buttons = document.querySelectorAll(".toggle-btn");
+
+buttons.forEach(button => {
+    button.addEventListener("click", function () {
+        const content = this.nextElementSibling;
+        content.style.display = 
+            content.style.display === "block" ? "none" : "block";
+    });
+});
+</script>
+
+</body>
+</html>

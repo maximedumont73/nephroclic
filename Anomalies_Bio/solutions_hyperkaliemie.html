@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prise en Charge de l'Hyperkaliémie - Maladie Rénale Chronique</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Gestion de l'Hyperkaliémie en Cas de Maladie Rénale Chronique</h1>
+</header>
+
+<section>
+
+    <h2>Objectifs</h2>
+<div class="treatment-category">
+        <h3>Normes kaliémie : 3,5-5mmol/l</h3>
+       <p>Dans le cadre de la MRC, avoir un objectif de kaliémie < 5,5mmol/l</p>
+       <p>Pas de modification du traitement ou du mode de vie tant que reste en dessous</p>
+    </div>
+
+</section>
+
+<section>
+    <h2>Approches Thérapeutiques</h2>
+
+<div class="treatment-category">
+        <h3>1. Ajustement des traitements</h3>
+        <p>Principaux traitement hyperkaliémiants : IEC, ARA2, anti-aldostérone, modamides</p>
+        <p>Principaux traitements hypokaliémiants : diurétiques thiazidiques et de l'anse, glifozines, résines chélatrices de potassium</p>
+    </div>
+
+    <div class="treatment-category">
+        <h3>2. Rechercher et corriger une éventuelle acidose</h3>
+        <p>Apport de bicarbonates sous forme d’eau pétillante ou d'eau de Vichy ou de bicarbonates de sodium peut corriger les deux troubles.</p>    
+        <button id="aideacidose" onclick="window.location.assign('solutions_acidose.html')">
+            Prise en charge de l'acidose
+        </button>
+    </div>
+
+    <div class="treatment-category">
+        <h3>3. Conseils Alimentaires</h3>
+        <p>Difficultés d'élimination du potassium si consommation de gros pools de potassium.</p>
+        <p>Principal conseil à donner : répartir la consommation des aliments riches en potassium sur la journée.</p>
+        <p>Eviter d'inciter à réduire la consommation de fruits et légumes ( moins de fribes = constipation = risque d'hyperkaliémie)</p>
+        <p>Certains fruits et légumes riches en potassium comme les fruits secs, bananes, avocats, épinards et tomates.</p>
+        <button id="aidedietetique" onclick="window.location.assign('solutions_dietetique.html')">
+            Conseils diététiques 
+        </button>
+    </div>
+
+    <div class="treatment-category">
+        <h3>4. Résines Échangeuses d'Ions</h3>
+        <p>Les résines comme le kayexalate peuvent être utilisées pour lier le potassium dans l'intestin.</p>
+         <p>Kayexalate boite de 454g : 15g ( = une cuillère-mesure) 1 à 4 fois par jour, délai de deux heures à respecter par rapport aux autres médicaments</p>
+    </div>
+
+    <div class="treatment-category">
+        <h3>5. Symptômes de l'Hyperkaliémie</h3>
+        <p>Les symptômes de l'hyperkaliémie incluent une faiblesse musculaire, des fourmillements, des crampes musculaires, et des palpitations. Dans les cas graves, cela peut entraîner une paralysie musculaire et des arythmies cardiaques sévères.</p>
+    </div>
+
+    <div class="treatment-category">
+        <h3>6. Troubles ECG de l'Hyperkaliémie</h3>
+        <p>Les anomalies de l'ECG en cas d'hyperkaliémie peuvent inclure :</p>
+        <ul>
+            <li>Ondes T pointues et symétriques</li>
+            <li>Allongement du PR</li>
+            <li>Élargissement du complexe QRS</li>
+            <li>Perte des ondes P</li>
+            <li>Risque de fibrillation ventriculaire ou d'asystolie en cas de kaliémie très élevée</li>
+        </ul>
+    </div>
+
+    <div class="treatment-category">
+        <h3>7. Cas d'Urgence</h3>
+        <p>Indication d'hospitalisation si kaliémie symtomatique ou avec troubles ECG</p>
+        <p>En cas d'hyperkaliémie sévère ou réfractaire aux autres traitements, la dialyse peut être nécessaire pour éliminer rapidement le potassium.</p>
+        <h4>Traitements d'Urgence à faire en hospitalisation uniquement</h4>
+      
+    </div>
+</section>
+
+<footer>
+    <p>Pour plus d'informations, consultez les <a href="https://www.has-sante.fr/jcms/c_2960735/fr/hyperkaliemie-prise-en-charge" target="_blank">recommandations de la HAS</a> et celles du <a href="https://kdigo.org" target="_blank">KDIGO</a>.</p>
+</footer>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        max-width: 800px;
+    }
+    header, footer {
+        text-align: center;
+        background-color: darkgreen;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+    }
+    .treatment-category {
+        margin: 15px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    .treatment-category h3 {
+        color: darkgreen
+    }
+</style>
+
+</body>
+</html>

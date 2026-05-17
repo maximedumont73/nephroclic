@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRC - Prise en Charge</title>
+    <style>
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            background-color: #e8f5e9;
+        }
+
+        header img {
+            max-width: 150px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            color: #1b5e20;
+            margin: 0;
+        }
+
+        /* ===== LANDING PAGE ===== */
+        .landing-page {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .landing-page .slogan {
+            font-size: 20px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #2e7d32;
+        }
+
+        .landing-page .button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .landing-page .button:hover {
+            background-color: #145a1a;
+        }
+
+        /* ===== SECTION CONTENEUR ===== */
+        .info-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #1b5e20;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+        }
+
+        /* ===== TITRES RESPONSIVES ===== */
+        @media (max-width: 768px) {
+            .info-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <section class="top-page">
+        <header>
+            <img src="images/AdobeStock_32908299-1181x1500.jpeg" alt="logo">
+            <h2>Maladie Rénale Chronique</h2>
+        </header>
+
+        <!-- LANDING PAGE -->
+        <div class="landing-page">
+            <h1 class="slogan">Aide pour une prise en charge personnalisée de la maladie rénale chronique</h1>
+            <button class="button" onclick="window.location.href='commencer.html'">COMMENCER</button>
+        </div>
+    </section>
+
+    <!-- SECTION MRC ET DEPISAGE -->
+    <section class="info-section">
+
+        <!-- Marqueurs de MRC -->
+        <div class="card">
+            <h2>Marqueurs de Maladie Rénale Chronique</h2>
+            <p>L’affirmation du caractère chronique de la maladie rénale est établie lorsque l’un des signes d’atteinte rénale persiste pendant plus de 3 mois :</p>
+            <ul>
+                <li><strong>Diminution du DFG</strong> : DFG estimé &lt; 60 ml/min/1,73 m².</li>
+                <li>Présence de <strong>protéinurie</strong> ou <strong>albuminurie</strong>.</li>
+                <li><strong>Hématurie</strong> : GR &gt; 10/mm<sup>3</sup> ou 10 000/ml (après avoir éliminé une cause urologique).</li>
+                <li><strong>Leucocyturie</strong> : GB &gt; 10/mm<sup>3</sup> ou 10 000/ml (en l’absence d’infection).</li>
+                <li><strong>Anomalie morphologique à l’échographie rénale</strong> : asymétrie de taille, contours bosselés, reins de petite taille, ou gros reins polykystiques.</li>
+            </ul>
+        </div>
+
+        <!-- Indications de dépistage -->
+        <div class="card">
+            <h2>Indications de Dépistage</h2>
+            <ul>
+                <li>Diabète</li>
+                <li>Hypertension artérielle</li>
+                <li>Maladie cardio-vasculaire</li>
+                <li>Antécédents familiaux de MRC</li>
+                <li>Maladie systémique (ex : lupus)</li>
+                <li>Obésité</li>
+                <li>PKRAD</li>
+                <li>Antécédent d’insuffisance rénale aiguë</li>
+                <li>Âge avancé / facteurs ethniques</li>
+            </ul>
+        </div>
+
+    </section>
+
+</body>
+</html>
