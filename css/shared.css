@@ -1,0 +1,198 @@
+/* ===== VARIABLES ===== */
+:root {
+    --color-primary:       #1b5e20;
+    --color-primary-mid:   #2e7d32;
+    --color-primary-dark:  #0d3b14;
+    --color-primary-bg:    #e8f5e9;
+    --color-primary-hover: #145a1a;
+    --color-nav-bg:        #f0f7f0;
+    --color-nav-border:    #c8e6c9;
+    --color-alert-bg:      #fff3cd;
+    --color-alert-border:  #e65100;
+    --color-alert-hover:   #ffe8a1;
+    --color-bg:            #f4f6f8;
+    --color-text:          #333;
+    --shadow-sm:           0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md:           0 4px 14px rgba(0,0,0,0.08);
+    --radius-sm:           6px;
+    --radius-md:           10px;
+    --radius-lg:           12px;
+    --font-main:           'Segoe UI', Arial, sans-serif;
+}
+
+/* ===== BARRE DE NAVIGATION ===== */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background-color: var(--color-nav-bg);
+    border-bottom: 2px solid var(--color-nav-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-family: var(--font-main);
+}
+
+.nav-btn {
+    padding: 7px 16px;
+    background-color: var(--color-primary-mid);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-family: var(--font-main);
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-btn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.nav-btn-outline {
+    background-color: transparent;
+    color: var(--color-primary-mid);
+    border: 1.5px solid var(--color-primary-mid);
+}
+
+.nav-btn-outline:hover {
+    background-color: var(--color-primary-bg);
+    color: var(--color-primary);
+}
+
+/* ===== ONGLETS — ÉTAT ACTIF HARMONISÉ ===== */
+.tab.active-tab {
+    background-color: var(--color-primary-mid) !important;
+    color: white !important;
+    font-weight: bold;
+}
+
+/* ===== BOUTONS D'ALERTE HARMONISÉS (orange) ===== */
+.alert-button {
+    background-color: var(--color-alert-bg) !important;
+    border-left: 6px solid var(--color-alert-border) !important;
+    color: var(--color-text) !important;
+}
+
+.alert-button:hover {
+    background-color: var(--color-alert-hover) !important;
+}
+
+/* ===== PAGES SOLUTIONS — CARDS ===== */
+.medication-category,
+.treatment-category {
+    border: none !important;
+    border-left: 4px solid var(--color-primary-mid) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 15px 20px !important;
+    margin-bottom: 16px !important;
+    background-color: #fafff9 !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.medication-category h3,
+.treatment-category h3 {
+    color: var(--color-primary) !important;
+    margin-top: 0;
+}
+
+/* ===== PAGES SOLUTIONS — HEADER ===== */
+body > header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-mid)) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 20px 24px !important;
+    margin-bottom: 20px !important;
+}
+
+/* ===== PAGES SOLUTIONS — ACCORDIONS ===== */
+.accordion {
+    font-family: var(--font-main) !important;
+}
+
+/* ===== FORMULAIRE — CHAMPS REQUIS ===== */
+.required-mark {
+    color: #c62828;
+    margin-left: 3px;
+}
+
+.section-facultative-label {
+    display: inline-block;
+    font-size: 12px;
+    background-color: #e0e0e0;
+    color: #555;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: normal;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== RESPONSIVITÉ MOBILE ===== */
+
+/* Tablette */
+@media (max-width: 768px) {
+    .site-nav {
+        padding: 8px 12px;
+    }
+
+    .nav-btn {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .site-nav {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 10px;
+    }
+
+    header h1 {
+        font-size: 20px !important;
+    }
+
+    /* Onglets empilés sur mobile */
+    .tabs {
+        flex-direction: column !important;
+    }
+
+    .tab {
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Taille minimale des boutons tactiles (44px) */
+    .alert-button,
+    .nav-btn,
+    button {
+        min-height: 44px;
+    }
+
+    /* Formulaire pleine largeur */
+    .form-column {
+        min-width: 100% !important;
+    }
+
+    /* Container sans padding excessif */
+    .container {
+        padding: 15px !important;
+        margin: 10px !important;
+    }
+
+    section {
+        padding: 0 8px;
+    }
+
+    .medication-category,
+    .treatment-category {
+        padding: 12px 14px !important;
+    }
+}

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Patient MRC — Stades 4 / 5</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #d8d8d8;
+            padding: 20px;
+            color: #222;
+        }
+
+        .toolbar {
+            width: 210mm;
+            margin: 0 auto 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-print {
+            background: #1b5e20; color: white; border: none;
+            padding: 9px 22px; border-radius: 7px; cursor: pointer;
+            font-size: 14px; font-weight: 600; font-family: inherit;
+        }
+        .btn-print:hover { background: #145a1a; }
+
+        .btn-back {
+            background: white; color: #1b5e20; border: 1px solid #1b5e20;
+            padding: 9px 18px; border-radius: 7px; cursor: pointer;
+            font-size: 13px; font-family: inherit;
+        }
+        .btn-back:hover { background: #e8f5e9; }
+
+        /* A4 sheet */
+        .sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto 20px;
+            padding: 11mm 13mm;
+            position: relative;
+        }
+
+        /* ===== HEADER ===== */
+        .hdr {
+            background: linear-gradient(135deg, #0d3b14, #2e7d32);
+            color: white; padding: 9px 14px; border-radius: 8px;
+            margin-bottom: 8px; display: flex;
+            justify-content: space-between; align-items: center;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .hdr h1 { font-size: 15px; font-weight: 700; }
+        .hdr-badge {
+            font-size: 11px; background: rgba(255,255,255,0.22);
+            padding: 3px 12px; border-radius: 12px; white-space: nowrap;
+        }
+
+        /* ===== DISEASE BOX ===== */
+        .disease-box {
+            background: #e8f5e9; border-left: 5px solid #1b5e20;
+            padding: 7px 12px; border-radius: 5px; font-size: 11.5px;
+            line-height: 1.5; margin-bottom: 9px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== CAPITAL VEINEUX BANNER ===== */
+        .cap-banner {
+            background: #fff3cd; border: 2px solid #ff9800;
+            border-radius: 7px; padding: 8px 12px; margin-bottom: 9px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .cap-banner-title {
+            font-size: 12px; font-weight: 800; color: #b45309;
+            text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+        }
+        .cap-banner-body { font-size: 11px; line-height: 1.45; color: #333; }
+        .cap-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px; }
+        .cap-ok { background: #e8f5e9; border-radius: 5px; padding: 5px 8px; font-size: 10.5px; }
+        .cap-no { background: #ffeaea; border-radius: 5px; padding: 5px 8px; font-size: 10.5px; }
+        .cap-ok b { color: #2e7d32; }
+        .cap-no b { color: #c62828; }
+
+        /* ===== SECTION TITLE ===== */
+        .sec-title {
+            font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.7px; color: white; background: #1b5e20;
+            padding: 4px 10px; border-radius: 5px 5px 0 0;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .sec-body {
+            border: 1px solid #c8e6c9; border-top: none;
+            border-radius: 0 0 6px 6px; padding: 7px 10px;
+            margin-bottom: 8px; font-size: 11px; line-height: 1.5;
+        }
+
+        /* ===== 2-COLUMN ===== */
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* ===== MED GRID ===== */
+        .med-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+        .med-ok {
+            background: #e8f5e9; border-radius: 6px; padding: 6px 8px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .med-no {
+            background: #ffeaea; border-radius: 6px; padding: 6px 8px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .med-label { font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+        .med-ok .med-label { color: #2e7d32; }
+        .med-no .med-label { color: #c62828; }
+
+        /* ===== LISTS ===== */
+        ul.cl { list-style: none; padding: 0; }
+        ul.cl li { font-size: 11px; padding: 1.5px 0 1.5px 14px; position: relative; line-height: 1.4; }
+        ul.cl li::before { content: '▸'; position: absolute; left: 0; color: #2e7d32; font-size: 10px; top: 3px; }
+        ul.cl.red li::before { content: '✕'; color: #c62828; }
+
+        /* ===== TENSION ===== */
+        .ta-cible {
+            font-size: 16px; font-weight: 800; color: #c62828;
+            text-align: center; margin-bottom: 5px;
+        }
+        .ta-box {
+            background: #fff8e1; border: 1px solid #ffcc02;
+            border-radius: 5px; padding: 6px 9px; font-size: 11px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== WARN STRIPE ===== */
+        .warn-stripe {
+            background: #fff3cd; border-left: 3px solid #ff9800;
+            border-radius: 4px; padding: 4px 9px; font-size: 10.5px; margin-top: 5px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== ALERT ===== */
+        .alert-box {
+            background: #ffeaea; border-left: 4px solid #c62828;
+            border-radius: 5px; padding: 6px 8px; font-size: 11px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== SUPPLÉANCE ===== */
+        .suppleance-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 4px; }
+        .sup-card {
+            background: #f3e5f5; border-radius: 5px; padding: 5px 7px; font-size: 10px;
+            border-left: 3px solid #6a1b9a;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .sup-card strong { color: #4a148c; font-size: 10.5px; display: block; margin-bottom: 2px; }
+
+        /* ===== VACCINS ===== */
+        .vacc-row { display: flex; align-items: flex-start; gap: 5px; font-size: 11px; padding: 2px 0; }
+        .vc { color: #2e7d32; font-weight: 700; flex-shrink: 0; }
+
+        /* ===== SHEET FOOTER ===== */
+        .sfoot {
+            position: absolute; bottom: 9mm; left: 13mm; right: 13mm;
+            font-size: 8.5px; color: #bbb; text-align: center;
+            border-top: 1px solid #eee; padding-top: 5px;
+        }
+
+        /* ===== VERSO ===== */
+        .verso-hdr {
+            background: linear-gradient(135deg, #0d3b14, #2e7d32);
+            color: white; padding: 9px 14px; border-radius: 8px;
+            margin-bottom: 10px; font-size: 15px; font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== FOOD TABLE ===== */
+        .food-tbl { width: 100%; border-collapse: collapse; }
+        .th-cat {
+            background: #1b5e20; color: white; text-align: left;
+            padding: 7px 9px; font-size: 11px; font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .th-ok {
+            background: #2e7d32; color: white; text-align: center;
+            padding: 7px; font-size: 11px; font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .th-mod {
+            background: #e65100; color: white; text-align: center;
+            padding: 7px; font-size: 11px; font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .th-no {
+            background: #c62828; color: white; text-align: center;
+            padding: 7px; font-size: 11px; font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .td-cat {
+            background: #f0f8f0; padding: 7px 9px; font-size: 11.5px;
+            font-weight: 700; border: 1px solid #d0e8d0; vertical-align: top; width: 23%;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .td-sub { font-size: 9.5px; font-weight: 400; color: #555; display: block; margin-top: 1px; }
+        .td-ok  { background: #f1f8f1; padding: 7px 8px; border: 1px solid #d0e8d0; vertical-align: top; width: 27.6%; }
+        .td-mod { background: #fff8f0; padding: 7px 8px; border: 1px solid #ffddb0; vertical-align: top; width: 27.6%; }
+        .td-no  { background: #fff5f5; padding: 7px 8px; border: 1px solid #ffc8c8; vertical-align: top; width: 27.6%; }
+
+        .chip { display: inline-block; border-radius: 10px; padding: 2px 8px; margin: 2px 2px; font-size: 10.5px; line-height: 1.4; }
+        .chip-g { background: #c8e6c9; color: #1b5e20; }
+        .chip-o { background: #ffe0b2; color: #bf360c; }
+        .chip-r { background: #ffcdd2; color: #b71c1c; }
+
+        .advice-box {
+            background: #e8f5e9; border-radius: 6px; padding: 8px 12px;
+            font-size: 11px; margin-top: 10px; line-height: 1.5;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+
+        /* ===== MODE DE VIE VERSO ===== */
+        .mvie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 11px; }
+        .mvie-card { border-radius: 8px; padding: 8px 10px; border-left: 4px solid;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .mvie-card.green  { background: #e8f5e9; border-color: #2e7d32; }
+        .mvie-card.red    { background: #ffeaea; border-color: #c62828; }
+        .mvie-card.orange { background: #fff8e1; border-color: #ff9800; }
+        .mvie-card.blue   { background: #e3f2fd; border-color: #1565c0; }
+        .mvie-top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+        .mvie-icon { font-size: 20px; }
+        .mvie-title { font-size: 12px; font-weight: 700; }
+        .mvie-text { font-size: 11px; line-height: 1.5; color: #333; }
+        .td-expl { font-size: 10px; font-weight: 400; color: #444; display: block;
+            margin-top: 3px; line-height: 1.4; font-style: italic; }
+
+        /* ===== INFOGRAPHIC RECTO ===== */
+        .info-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .info-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .info-card { border-radius: 10px; overflow: hidden; }
+        .info-card-hdr { padding: 7px 12px; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; display: flex; align-items: center; gap: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-icon { font-size: 15px; }
+        .info-card-body { padding: 8px 10px; font-size: 10.5px; line-height: 1.4; }
+        .ic-green .info-card-hdr { background: #1b5e20; color: white; }
+        .ic-green { border: 1px solid #a5d6a7; }
+        .ic-green .info-card-body { background: #f1f8f0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-red .info-card-hdr { background: #c62828; color: white; }
+        .ic-red { border: 1px solid #ef9a9a; }
+        .ic-red .info-card-body { background: #fff5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-orange .info-card-hdr { background: #e65100; color: white; }
+        .ic-orange { border: 1px solid #ffcc80; }
+        .ic-orange .info-card-body { background: #fff8f0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-blue .info-card-hdr { background: #0d47a1; color: white; }
+        .ic-blue { border: 1px solid #90caf9; }
+        .ic-blue .info-card-body { background: #e3f2fd; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-teal .info-card-hdr { background: #00695c; color: white; }
+        .ic-teal { border: 1px solid #80cbc4; }
+        .ic-teal .info-card-body { background: #e0f2f1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ic-purple .info-card-hdr { background: #4a148c; color: white; }
+        .ic-purple { border: 1px solid #ce93d8; }
+        .ic-purple .info-card-body { background: #f3e5f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .med-infographic { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
+        .med-ok-inf { background: #e8f5e9; border-radius: 5px; padding: 5px 7px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .med-no-inf { background: #ffeaea; border-radius: 5px; padding: 5px 7px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .med-inf-lbl { font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+        .med-ok-inf .med-inf-lbl { color: #1b5e20; }
+        .med-no-inf .med-inf-lbl { color: #c62828; }
+        .mini-list { list-style: none; padding: 0; margin: 0; }
+        .mini-list li { font-size: 10.5px; padding: 1px 0 1px 12px; position: relative; line-height: 1.35; }
+        .mini-list li::before { content: '▸'; position: absolute; left: 0; color: #2e7d32; font-size: 9px; top: 3px; }
+        .mini-list.red li::before { color: #c62828; content: '●'; font-size: 7px; top: 4px; }
+        .warn-mini { background: #fff3cd; border-left: 3px solid #ff9800; border-radius: 3px; padding: 3px 7px; font-size: 9.5px; margin-top: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ta-big { font-size: 24px; font-weight: 900; color: #c62828; text-align: center; line-height: 1; margin: 4px 0 2px; }
+        .ta-unit { font-size: 10px; color: #666; display: block; text-align: center; margin-bottom: 5px; }
+        .sup-mini { font-size: 9.5px; line-height: 1.3; padding: 3px 6px; background: rgba(255,255,255,0.55); border-radius: 4px; margin-bottom: 2px; }
+        .cap-inf { background: #fff8e1; border: 2px solid #ff9800; border-radius: 8px; margin-bottom: 8px; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .cap-inf-hdr { background: #ff9800; color: white; font-size: 10.5px; font-weight: 800; padding: 5px 12px; text-transform: uppercase; letter-spacing: 0.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .cap-inf-body { padding: 6px 12px; }
+        .cap-inf-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .cap-col { border-radius: 5px; padding: 4px 8px; font-size: 10px; line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .cap-col.ok { background: #e8f5e9; }
+        .cap-col.no { background: #ffeaea; }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body { background: white; padding: 0; font-size: 11px; }
+            .toolbar { display: none !important; }
+            .sheet {
+                box-shadow: none; margin: 0;
+                page-break-after: always; min-height: 0; padding: 10mm 12mm;
+            }
+            .sheet:last-child { page-break-after: avoid; }
+        }
+        @media screen {
+            .sheet { box-shadow: 0 3px 18px rgba(0,0,0,0.25); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <button class="btn-back" onclick="window.close()">← Fermer</button>
+    <button class="btn-print" onclick="window.print()">📄 Imprimer recto-verso (A4)</button>
+</div>
+
+<!-- ======= PAGE 1 : RECTO ======= -->
+<div class="sheet">
+
+    <div class="hdr">
+        <h1>🫘 Maladie Rénale Chronique — Guide Patient</h1>
+        <div class="hdr-badge" id="stadeBadge">MRC avancée</div>
+    </div>
+
+    <div class="disease-box">
+        <strong>Votre maladie :</strong> Vos reins fonctionnent à moins de 30 % de leur capacité normale — cette atteinte avancée peut entraîner de la fatigue (anémie), des douleurs osseuses et une accumulation de déchets dans le sang. Un suivi en <strong>néphrologie</strong> est indispensable pour adapter le traitement et anticiper la suite.
+    </div>
+
+    <!-- CAPITAL VEINEUX -->
+    <div class="cap-inf">
+        <div class="cap-inf-hdr">⚠ Protéger vos veines — À dire à CHAQUE soignant</div>
+        <div class="cap-inf-body">
+            <div class="cap-inf-split">
+                <div class="cap-col ok"><b>✅ Autorisé</b> — Prises de sang sur le dos de la main · Perfusions sur le bras dominant</div>
+                <div class="cap-col no"><b>❌ À éviter</b> — Prises de sang / perfusions sur l'avant-bras non dominant · Tension sur le bras fistulisé</div>
+            </div>
+            <div style="font-size:9.5px; color:#555; margin-top:4px; font-style:italic">Si une dialyse devient nécessaire, une fistule artério-veineuse sera créée sur votre avant-bras — il faut préserver ces veines dès maintenant.</div>
+        </div>
+    </div>
+
+    <!-- LIGNE 1 : 3 cartes -->
+    <div class="info-grid-3">
+
+        <div class="info-card ic-green">
+            <div class="info-card-hdr"><span class="ic-icon">💊</span> Médicaments</div>
+            <div class="info-card-body">
+                <div class="med-infographic">
+                    <div class="med-ok-inf">
+                        <div class="med-inf-lbl">✅ À continuer</div>
+                        <ul class="mini-list">
+                            <li>IEC ou ARA2</li>
+                            <li id="sglt2line" style="display:none">Glifozine — maintenir si en cours</li>
+                            <li>Paracétamol (max 3 g/j)</li>
+                        </ul>
+                    </div>
+                    <div class="med-no-inf">
+                        <div class="med-inf-lbl">❌ À éviter</div>
+                        <ul class="mini-list">
+                            <li>Ibuprofène · Kétoprofène</li>
+                            <li>Naproxène · Aspirine ≥ 500 mg</li>
+                            <li>Gels anti-inflam.</li>
+                            <li id="metformineLine" style="display:none">Metformine (CI si DFG &lt; 30)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warn-mini">⚠ Fièvre / diarrhée → médecin / néphrologue immédiatement</div>
+                <div style="font-size:9.5px; color:#444; font-style:italic; margin-top:3px">Indiquez votre DFG exact à tous vos soignants.</div>
+            </div>
+        </div>
+
+        <div class="info-card ic-orange">
+            <div class="info-card-hdr"><span class="ic-icon">❤️</span> Tension artérielle</div>
+            <div class="info-card-body">
+                <div class="ta-big">&lt; 125/75</div>
+                <span class="ta-unit">mmHg en automesure</span>
+                <div style="font-size:10px; font-weight:700; margin-bottom:3px; color:#333">📋 Règle des 3 :</div>
+                <ul class="mini-list">
+                    <li>3 mesures le <strong>matin</strong> + 3 le <strong>soir</strong></li>
+                    <li>Pendant <strong>3 jours</strong> avant la consultation</li>
+                    <li>Assis, au calme, 5 min de repos</li>
+                    <li>Toujours sur le bras <strong>sans fistule</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card ic-red">
+            <div class="info-card-hdr"><span class="ic-icon">🚨</span> Signes d'alerte</div>
+            <div class="info-card-body">
+                <div style="font-size:9.5px; font-weight:800; color:#c62828; margin-bottom:2px">SAMU (15) si :</div>
+                <ul class="mini-list red">
+                    <li>Confusion · grande somnolence</li>
+                    <li>Essoufflement sévère au repos</li>
+                    <li>Douleur thoracique · palpitations</li>
+                    <li>Convulsions</li>
+                </ul>
+                <div style="font-size:9.5px; font-weight:800; color:#e65100; margin:5px 0 2px">Appelez médecin / néphrologue :</div>
+                <ul class="mini-list red">
+                    <li>Gonflement des jambes aggravé</li>
+                    <li>Vomissements persistants · fièvre</li>
+                    <li>Urines rouges ou quasi-absentes</li>
+                    <li>Fatigue ou nausées intenses</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LIGNE 2 : 3 cartes -->
+    <div class="info-grid-3">
+
+        <div class="info-card ic-blue">
+            <div class="info-card-hdr"><span class="ic-icon">💉</span> Vaccinations</div>
+            <div class="info-card-body">
+                <div class="vacc-row"><span class="vc">✅</span><span><strong>Hépatite B</strong> — vérifier avec néphrologue</span></div>
+                <div class="vacc-row"><span class="vc">✅</span><span>Grippe — chaque automne</span></div>
+                <div class="vacc-row"><span class="vc">✅</span><span>Pneumocoque</span></div>
+                <div class="vacc-row"><span class="vc">✅</span><span>Zona (si ≥ 65 ans)</span></div>
+                <div class="vacc-row"><span class="vc">✅</span><span>COVID-19 (rappels)</span></div>
+                <div style="margin-top:4px; font-size:9.5px; color:#555; font-style:italic">Obligatoires avant toute dialyse.</div>
+            </div>
+        </div>
+
+        <div class="info-card ic-teal">
+            <div class="info-card-hdr"><span class="ic-icon">📅</span> Suivi médical</div>
+            <div class="info-card-body">
+                <ul class="mini-list">
+                    <li id="suiviBio">Bilan sanguin régulier</li>
+                    <li>Néphrologue — suivi régulier indispensable</li>
+                    <li>Médecin généraliste — coordination</li>
+                    <li>Diététicien(ne) MRC — alimentation adaptée</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card ic-purple">
+            <div class="info-card-hdr"><span class="ic-icon">🔮</span> Préparer l'avenir</div>
+            <div class="info-card-body">
+                <div style="font-size:9.5px; color:#444; margin-bottom:5px">Si les reins continuent à décliner, discutez avec votre néphrologue :</div>
+                <div class="sup-mini">🩺 <strong>Hémodialyse</strong> — épuration en centre, 3×/sem, fistule requise</div>
+                <div class="sup-mini">🏠 <strong>Dialyse péritonéale</strong> — à domicile, cathéter abdominal</div>
+                <div class="sup-mini">💚 <strong>Transplantation</strong> — greffe rénale, meilleure option si éligible</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="sfoot">Sources : HAS 2023 – Guide parcours de soins MRC | KDIGO 2024 – CKD Guideline · Recto</div>
+</div>
+
+
+<!-- ======= PAGE 2 : VERSO – ALIMENTATION ======= -->
+<div class="sheet">
+
+    <div class="verso-hdr">🥗 Votre alimentation — Maladie Rénale Chronique avancée (Stades 4 / 5)</div>
+
+    <!-- MODE DE VIE -->
+    <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#1b5e20; margin-bottom:7px;">🚶 Mode de vie</div>
+    <div class="mvie-grid">
+        <div class="mvie-card green">
+            <div class="mvie-top"><span class="mvie-icon">🏃</span><span class="mvie-title">Bouger chaque jour</span></div>
+            <div class="mvie-text">Marchez au moins 30 minutes par jour — vélo, natation, jardinage, tout compte. Même en étant fatigué, bouger doucement aide les reins et le cœur.</div>
+        </div>
+        <div class="mvie-card red">
+            <div class="mvie-top"><span class="mvie-icon">🚬</span><span class="mvie-title">Arrêter le tabac</span></div>
+            <div class="mvie-text">La cigarette abîme les petits vaisseaux des reins et accélère la maladie. Arrêter le tabac est l'une des choses les plus importantes que vous puissiez faire.</div>
+        </div>
+        <div class="mvie-card orange">
+            <div class="mvie-top"><span class="mvie-icon">🍷</span><span class="mvie-title">Limiter l'alcool</span></div>
+            <div class="mvie-text">Maximum 2 verres par jour, avec des jours sans alcool dans la semaine. L'alcool fait monter la tension et fatigue les reins.</div>
+        </div>
+        <div class="mvie-card blue">
+            <div class="mvie-top"><span class="mvie-icon">⚖️</span><span class="mvie-title">Garder un poids stable</span></div>
+            <div class="mvie-text">Être en surpoids fatigue les reins et fait monter la tension. Si vous avez perdu du poids sans chercher à le faire, signalez-le à votre médecin.</div>
+        </div>
+    </div>
+
+    <table class="food-tbl">
+        <thead>
+            <tr>
+                <th class="th-cat">Nutriment</th>
+                <th class="th-ok">✅ À privilégier</th>
+                <th class="th-mod">⚠ À modérer</th>
+                <th class="th-no">❌ À éviter</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="td-cat">🧂 Sel<span class="td-expl">Trop de sel fait monter la tension et fatigue les reins. Il se cache surtout dans les plats tout prêts.</span><span class="td-sub">Objectif &lt; 5–6 g/jour</span></td>
+                <td class="td-ok">
+                    <span class="chip chip-g">Épices</span>
+                    <span class="chip chip-g">Herbes fraîches</span>
+                    <span class="chip chip-g">Citron · Vinaigre</span>
+                    <span class="chip chip-g">Cuisine maison</span>
+                </td>
+                <td class="td-mod">
+                    <span class="chip chip-o">Pain (1–2 tranches/j)</span>
+                    <span class="chip chip-o">Fromage à pâte cuite</span>
+                </td>
+                <td class="td-no">
+                    <span class="chip chip-r">Charcuterie</span>
+                    <span class="chip chip-r">Plats industriels</span>
+                    <span class="chip chip-r">Chips & biscuits salés</span>
+                    <span class="chip chip-r">Conserves · Bouillons</span>
+                    <span class="chip chip-r">Fromages fondus</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="td-cat">🥩 Protéines<span class="td-expl">Viande, poisson et œufs sont nécessaires — mais en trop grande quantité ils fatiguent les reins. Ni trop, ni trop peu.</span><span class="td-sub">≈ 0,8 g/kg/j · ni trop, ni trop peu</span></td>
+                <td class="td-ok">
+                    <span class="chip chip-g">Légumineuses</span>
+                    <span class="chip chip-g">Tofu</span>
+                    <span class="chip chip-g">Poisson ×2–3/sem</span>
+                    <span class="chip chip-g">Volaille</span>
+                </td>
+                <td class="td-mod">
+                    <span class="chip chip-o">Œufs (1–2/j)</span>
+                    <span class="chip chip-o">Laitages (1/j)</span>
+                    <span class="chip chip-o">Viande blanche</span>
+                </td>
+                <td class="td-no">
+                    <span class="chip chip-r">Viande rouge quotidienne</span>
+                    <span class="chip chip-r">Charcuterie</span>
+                    <span class="chip chip-r">Shakes hyperprotéinés</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="td-cat">🍌 Potassium<span class="td-expl">Quand les reins sont malades, le potassium peut s'accumuler dans le sang. En excès, il devient dangereux pour le cœur.</span><span class="td-sub">Cuire à l'eau · fractionner</span></td>
+                <td class="td-ok">
+                    <span class="chip chip-g">Légumes cuits à l'eau</span>
+                    <span class="chip chip-g">Pomme · Poire</span>
+                    <span class="chip chip-g">Raisins</span>
+                </td>
+                <td class="td-mod">
+                    <span class="chip chip-o">Banane (½/j)</span>
+                    <span class="chip chip-o">Fruits frais (1–2/j max)</span>
+                    <span class="chip chip-o">Pomme de terre cuite à l'eau</span>
+                </td>
+                <td class="td-no">
+                    <span class="chip chip-r">Jus de fruits</span>
+                    <span class="chip chip-r">Fruits secs</span>
+                    <span class="chip chip-r">Substituts de sel au K</span>
+                    <span class="chip chip-r">Épinards, avocat en excès</span>
+                    <span class="chip chip-r">Conserves au jus</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="td-cat">🦴 Phosphore<span class="td-expl">Le phosphore fragilise les os et le cœur. Il se cache surtout dans les sodas cola et les plats industriels.</span><span class="td-sub">Éviter les additifs alimentaires</span></td>
+                <td class="td-ok">
+                    <span class="chip chip-g">Légumes frais</span>
+                    <span class="chip chip-g">Riz · Pâtes</span>
+                    <span class="chip chip-g">Pain blanc</span>
+                    <span class="chip chip-g">Blanc d'œuf</span>
+                </td>
+                <td class="td-mod">
+                    <span class="chip chip-o">Légumineuses (modéré)</span>
+                    <span class="chip chip-o">Produits laitiers (1/j)</span>
+                    <span class="chip chip-o">Fruits à coque (petite qté)</span>
+                </td>
+                <td class="td-no">
+                    <span class="chip chip-r">Sodas (surtout cola)</span>
+                    <span class="chip chip-r">Fromages fondus</span>
+                    <span class="chip chip-r">Plats industriels (additifs)</span>
+                    <span class="chip chip-r">Fast-food</span>
+                    <span class="chip chip-r">Bière · Chocolat en excès</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="td-cat">💧 Boissons<span class="td-expl">L'eau est la meilleure boisson. Les sodas et jus de fruits contiennent trop de sucre et du sel caché qui nuit aux reins.</span><span class="td-sub">Adapter à la diurèse*</span></td>
+                <td class="td-ok">
+                    <span class="chip chip-g">Eau</span>
+                    <span class="chip chip-g">Tisanes sans sucre</span>
+                    <span class="chip chip-g">Café / thé (modéré)</span>
+                </td>
+                <td class="td-mod">
+                    <span class="chip chip-o">Eau pétillante</span>
+                </td>
+                <td class="td-no">
+                    <span class="chip chip-r">Sodas (dont light)</span>
+                    <span class="chip chip-r">Jus de fruits</span>
+                    <span class="chip chip-r">Boissons énergisantes</span>
+                    <span class="chip chip-r">Alcool en excès</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="advice-box">
+        <strong>Conseils généraux :</strong> Adoptez le régime méditerranéen (légumes, légumineuses, poissons, huile d'olive).
+        Évitez les aliments ultra-transformés. Si vous prenez des <strong>chélateurs du phosphore</strong>, prenez-les <strong>au moment des repas</strong>.
+        <br>* La quantité à boire peut être réduite selon votre situation — demandez à votre néphrologue ou diététicien.
+        <br><strong>Un suivi diététique spécialisé MRC est fortement recommandé à ce stade.</strong>
+    </div>
+
+    <div class="sfoot">Sources : HAS 2023 – Guide parcours de soins MRC | KDIGO 2024 – CKD Guideline · Verso</div>
+</div>
+
+<script>
+const p   = new URLSearchParams(window.location.search);
+const dfg = parseFloat(p.get('DFG')) || 0;
+const rac = parseFloat(p.get('RAC')) || 0;
+const dt2 = p.get('DT2') === 'oui';
+
+// Stade badge
+if (dfg > 0) {
+    const stage = dfg >= 15 ? '4' : '5';
+    document.getElementById('stadeBadge').textContent =
+        `Stade ${stage} — DFG : ${dfg} ml/min/1,73 m²`;
+}
+
+// SGLT2
+if ((dt2 || rac >= 3) && dfg >= 20)
+    document.getElementById('sglt2line').style.display = 'list-item';
+
+// Metformine
+if (dt2)
+    document.getElementById('metformineLine').style.display = 'list-item';
+
+// Suivi bio
+const suiviBio = document.getElementById('suiviBio');
+if (dfg >= 15)
+    suiviBio.textContent = 'Bilan sanguin tous les 3 mois — créatinine, DFG, urée, ionogramme, calcium, phosphate';
+else
+    suiviBio.textContent = 'Bilan sanguin mensuel — créatinine, DFG, ionogramme, calcium, bicarbonates';
+</script>
+</body>
+</html>

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INFORMATIONS PATIENT</title>
+<link rel="stylesheet" href="css/shared.css">
+<script src="js/auth.js"></script>
+<script>AuthService.requireAuth();</script>
 <style>
 /* ===== BASE ===== */
 body {
@@ -11,8 +14,6 @@ body {
     background-color: #f4f6f8;
     margin: 0;
     padding: 0;
-    display: flex;
-    justify-content: center;
     min-height: 100vh;
 }
 
@@ -21,8 +22,9 @@ body {
     background-color: #fff;
     border-radius: 15px;
     padding: 30px 40px;
-    margin: 40px 20px;
+    margin: 40px auto;
     max-width: 900px;
+    width: calc(100% - 40px);
     box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
@@ -125,25 +127,31 @@ button:hover {
 </head>
 <body>
 
+<nav class="site-nav">
+    <button class="nav-btn nav-btn-outline" onclick="window.location.href='index.html'">&#8592; Accueil</button>
+    <span style="flex:1;"></span>
+    <button class="nav-btn nav-btn-outline" onclick="logout()">Déconnexion</button>
+</nav>
+
 <div class="container">
 <h2>INFORMATIONS PATIENT</h2>
 
 <form onsubmit="redirectBasedOnDFG(event)">
-    <label for="dfg">DFG (selon CKD-EPI) * :</label>
+    <label for="dfg">DFG (selon CKD-EPI)<span class="required-mark">*</span> :</label>
     <input type="number" id="dfg" name="dfg" required>
 
-    <label for="rac">RAC (en mg/mmol) * :</label>
+    <label for="rac">RAC (en mg/mmol)<span class="required-mark">*</span> :</label>
     <input type="number" id="rac" name="rac" required step="0.01">
 
-    <label for="TAS">Pression artérielle systolique * :</label>
+    <label for="TAS">Pression artérielle systolique<span class="required-mark">*</span> :</label>
     <input type="number" id="TAS" name="TAS" required>
 
-    <label for="TAD">Pression artérielle diastolique * :</label>
+    <label for="TAD">Pression artérielle diastolique<span class="required-mark">*</span> :</label>
     <input type="number" id="TAD" name="TAD" required>
 
     <div class="form-row">
         <div class="form-column">
-            <label for="DT2">Diabète de type 2 * :</label>
+            <label for="DT2">Diabète de type 2<span class="required-mark">*</span> :</label>
             <div class="radio-group">
                 <input type="radio" name="DT2" value="oui"> Oui
                 <input type="radio" name="DT2" value="non"> Non
@@ -153,7 +161,7 @@ button:hover {
 
     <hr class="ligne-separation">
 
-    <li>INFORMATIONS FACULTATIVES (TROUBLES BIOLOGIQUES ASSOCIES)</li>
+    <li>INFORMATIONS FACULTATIVES (TROUBLES BIOLOGIQUES ASSOCIES) <span class="section-facultative-label">Optionnel</span></li>
 
     <div class="form-section">
         <div class="form-row">
@@ -198,6 +206,11 @@ button:hover {
 </div>
 
 <script>
+function logout() {
+    AuthService.logout();
+    window.location.href = 'connexion.html';
+}
+
 function redirectBasedOnDFG(event) {
     event.preventDefault(); // Empêche le rechargement de la page
     const dfg = parseFloat(document.getElementById('dfg').value);
@@ -217,17 +230,19 @@ function redirectBasedOnDFG(event) {
     const dt2Element = document.querySelector('input[name="DT2"]:checked');
     const dt2 = dt2Element ? dt2Element.value : '';
 
+    const racClass = rac < 3 ? 'A1' : (rac <= 30 ? 'A2' : 'A3');
+
     let targetPage;
     if (dfg >= 90) {
-        targetPage = 'Stades/stade1.html';
+        targetPage = `Stades/stade1_${racClass}.html`;
     } else if (dfg >= 60) {
-        targetPage = 'Stades/stade2.html';
+        targetPage = `Stades/stade2_${racClass}.html`;
     } else if (dfg >= 45) {
-        targetPage = 'Stades/stade3A.html';
+        targetPage = `Stades/stade3A_${racClass}.html`;
     } else if (dfg >= 30) {
-        targetPage = 'Stades/stade3B.html';
+        targetPage = `Stades/stade3B_${racClass}.html`;
     } else if (dfg >= 15) {
-        targetPage = 'Stades/stade4.html';
+        targetPage = `Stades/stade4_${racClass}.html`;
     } else {
         targetPage = 'Stades/stade5.html';
     }
@@ -250,6 +265,7 @@ function redirectBasedOnDFG(event) {
         Urique: urique || ''
     });
 
+    sessionStorage.setItem('patientParams', params.toString());
     window.location.href = `${targetPage}?${params.toString()}`;
 }
 </script>

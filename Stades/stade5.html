@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maladie Rénale Chronique – Stade 5</title>
-
+<link rel="stylesheet" href="../css/shared.css">
 <style>
 /* ===== BASE ===== */
 body {
@@ -173,6 +173,13 @@ ul {
 
 <body>
 
+<nav class="site-nav">
+    <button class="nav-btn nav-btn-outline" onclick="window.history.back()">&#8592; Modifier les données</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">Accueil</button>
+    <button class="nav-btn" style="background-color:#4a148c;" onclick="goToFiche()">&#x1F4C4; Fiche PDF</button>
+    <button class="nav-btn" style="background-color:#00695c;" onclick="goToFicheETP()">&#x1F4CB; Fiche patient</button>
+</nav>
+
 <div class="container">
 
 <header>
@@ -187,6 +194,7 @@ ul {
 <ul>
 <li><strong>Indication de consultation en néphrologie.</strong></li>
 <li><strong>Vaccination :</strong> Sérologie hépatite B ou vaccin requis si DFG &lt; 45.</li>
+<li>Calendrier vaccinal similaire aux > 65ans (DTPc ; Pneumocoque ; Zona)</li>
 <li>
 <strong>Préservation du capital veineux et gestion de fistule :</strong>
 <button class="action-button" onclick="window.location.assign('../Anomalies_Bio/solutions_capital.html')">Comment faire ?</button>
@@ -369,6 +377,10 @@ document.getElementById(tabId).classList.add('active-content');
 }
 
 /* ALERTES */
+if (!window.location.search) {
+    const saved = sessionStorage.getItem('patientParams');
+    if (saved) window.location.replace(window.location.pathname + '?' + saved);
+}
 const urlParams = new URLSearchParams(window.location.search);
 const systolique = parseInt(urlParams.get('TAS'), 10);
 const diastolique = parseInt(urlParams.get('TAD'), 10);
@@ -383,7 +395,7 @@ const uree = parseFloat(urlParams.get('Uree'));
 const urique = parseFloat(urlParams.get('Urique'));
 const ca = parseFloat(urlParams.get('Ca'));
 
-if (systolique > 140 || diastolique > 90) 
+if (systolique > 130 || diastolique > 80)
 document.getElementById('alertTAButton').style.display = 'block';
 
 if (k > 5.5) 
@@ -420,5 +432,15 @@ if (ca < 2.20)
 document.getElementById('alertCalcemieButton').style.display = 'block';
 </script>
 
+
+<script>
+function goToFicheETP() {
+    window.open('../fiche_education_30.html' + window.location.search, '_blank');
+}
+
+function goToFiche() {
+    window.open('../fiche_patient.html' + window.location.search, '_blank');
+}
+</script>
 </body>
 </html>

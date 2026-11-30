@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maladie Rénale - Stade 1</title>
-
+<link rel="stylesheet" href="../css/shared.css">
 <style>
 
 /* ===== RESET SIMPLE ===== */
@@ -131,8 +131,8 @@ h2, h3, h4 {
 /* ===== BOUTONS ALERTES ===== */
 .alert-button {
     display: none;
-    background-color: #ffe5e5;
-    border-left: 6px solid #d8000c;
+    background-color: #fff3cd;
+    border-left: 6px solid #e65100;
     padding: 12px 15px;
     margin-bottom: 10px;
     border-radius: 6px;
@@ -142,7 +142,14 @@ h2, h3, h4 {
 }
 
 .alert-button:hover {
-    background-color: #ffd6d6;
+    background-color: #ffe8a1;
+}
+
+/* ===== ONGLET ACTIF ===== */
+.tab.active-tab {
+    background-color: #2e7d32;
+    color: white;
+    font-weight: bold;
 }
 
 /* ===== LISTES ===== */
@@ -165,6 +172,12 @@ li {
 </head>
 
 <body>
+
+<nav class="site-nav">
+    <button class="nav-btn nav-btn-outline" onclick="window.history.back()">&#8592; Modifier les données</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">Accueil</button>
+    <button class="nav-btn" style="background-color:#4a148c;" onclick="goToFiche()">&#x1F4C4; Fiche PDF</button>
+</nav>
 
 <header>
 <h1>Maladie Rénale Chronique – Stade 1</h1>
@@ -257,7 +270,11 @@ content.classList.remove('active-content'));
 document.getElementById(tabId).classList.add('active-content');
 }
 
-// Paramètres URL
+// Paramètres URL (fallback sessionStorage si rafraîchissement)
+if (!window.location.search) {
+    const saved = sessionStorage.getItem('patientParams');
+    if (saved) window.location.replace(window.location.pathname + '?' + saved);
+}
 const urlParams = new URLSearchParams(window.location.search);
 const systolique = parseInt(urlParams.get('TAS'));
 const diastolique = parseInt(urlParams.get('TAD'));
@@ -266,7 +283,7 @@ const dfg = parseFloat(urlParams.get('DFG')) || 0;
 const rac = parseFloat(urlParams.get('RAC')) || 0;
 const dt2 = urlParams.get('DT2') === 'oui';
 
-if (systolique > 140 || diastolique > 90)
+if (systolique > 130 || diastolique > 80)
 document.getElementById('alertTAButton').style.display = 'block';
 
 if (k > 5.5)
@@ -278,10 +295,16 @@ document.getElementById('alertISGLT2Button').style.display = 'block';
 if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30))
 document.getElementById('alertTTTButton').style.display = 'block';
 
-if (RAC >= 30)
+if (rac >= 30)
 document.getElementById('alertHyperKButton').style.display = 'block';
 
 </script>
 
+
+<script>
+function goToFiche() {
+    window.open('../fiche_patient.html' + window.location.search, '_blank');
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Patient MRC</title>
+    <style>
+        /* ===== BASE ===== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* ===== PAGE ===== */
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+            overflow: hidden;
+        }
+
+        /* ===== TOOLBAR ===== */
+        .toolbar {
+            background: #eceff1;
+            padding: 10px 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .btn-print {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .btn-print:hover { background: #145a1a; }
+
+        .btn-back {
+            background: white;
+            color: #1b5e20;
+            border: 1px solid #1b5e20;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .btn-back:hover { background: #e8f5e9; }
+
+        /* ===== EN-TÊTE ===== */
+        .fiche-header {
+            background: linear-gradient(135deg, #0d3b14, #1b5e20);
+            color: white;
+            padding: 18px 26px 14px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .fiche-header h1 {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .header-date {
+            font-size: 12px;
+            opacity: 0.7;
+            white-space: nowrap;
+            padding-top: 2px;
+        }
+
+        .stade-line {
+            margin-top: 10px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 6px;
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+        }
+
+        .stade-chip {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .stade-sep { opacity: 0.45; }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 14px 26px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section:last-of-type { border-bottom: none; }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1b5e20;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== ANOMALIE CLINIQUE (TA) ===== */
+        .ta-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 13px;
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            padding: 7px 12px;
+            border-radius: 5px;
+            margin-bottom: 6px;
+        }
+
+        .ta-val { font-weight: 700; color: #c62828; }
+        .ta-obj { color: #555; font-size: 12px; }
+
+        /* ===== ANOMALIE BIO ===== */
+        .alert-block {
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin-bottom: 7px;
+        }
+
+        .alert-top {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .alert-label { font-weight: 700; color: #333; }
+        .alert-val   { color: #c62828; font-weight: 600; font-size: 13px; }
+
+        .alert-obj {
+            margin-top: 3px;
+            font-size: 12px;
+            color: #555;
+            padding-left: 2px;
+        }
+
+        .alert-obj::before { content: '→ '; color: #1b5e20; font-weight: 700; }
+
+        .no-alert {
+            color: #2e7d32;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        /* ===== REMINDERS ===== */
+        .reminder-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reminder-list li {
+            font-size: 13px;
+            padding: 5px 0;
+            border-bottom: 1px solid #f4f4f4;
+            line-height: 1.45;
+            display: flex;
+            gap: 7px;
+        }
+
+        .reminder-list li:last-child { border-bottom: none; }
+        .reminder-list li::before { content: '▸'; color: #2e7d32; flex-shrink: 0; }
+
+        /* ===== SURVEILLANCE ===== */
+        .surv-grid {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 0;
+            border: 1px solid #d8edd8;
+            border-radius: 7px;
+            overflow: hidden;
+            font-size: 12.5px;
+        }
+
+        .surv-freq {
+            background: #1b5e20;
+            color: white;
+            padding: 8px 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            font-size: 12px;
+        }
+
+        .surv-freq:last-of-type { border-bottom: none; }
+
+        .surv-items {
+            padding: 8px 12px;
+            background: #f8faf8;
+            border-bottom: 1px solid #e8f0e8;
+            display: flex;
+            align-items: center;
+            line-height: 1.4;
+            color: #333;
+        }
+
+        .surv-items:last-child { border-bottom: none; }
+
+        /* ===== PIED DE PAGE ===== */
+        .fiche-footer {
+            background: #f8f9fa;
+            padding: 10px 26px;
+            font-size: 11px;
+            color: #aaa;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        /* ===== IMPRESSION ===== */
+        @media print {
+            body { background: white; padding: 0; font-size: 12px; }
+
+            .toolbar { display: none !important; }
+
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .fiche-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 14px 20px 10px;
+            }
+
+            .fiche-header h1 { font-size: 15px; }
+
+            .section { padding: 10px 20px; }
+
+            .alert-block, .ta-row, .surv-freq {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .section { page-break-inside: avoid; }
+
+            .surv-freq {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <button class="btn-back" onclick="window.close()">← Fermer</button>
+        <button class="btn-print" onclick="window.print()">📄 Télécharger / Imprimer PDF</button>
+    </div>
+
+    <!-- EN-TÊTE -->
+    <div class="fiche-header">
+        <div class="header-top">
+            <h1>Fiche de suivi — Maladie Rénale Chronique</h1>
+            <div class="header-date" id="dateLine"></div>
+        </div>
+        <div class="stade-line" id="stadeLine"></div>
+    </div>
+
+    <!-- CONTENU DYNAMIQUE -->
+    <div id="content"></div>
+
+    <div class="fiche-footer">
+        Sources : Guide parcours de soins MRC – HAS 2023 &nbsp;|&nbsp; KDIGO 2024 – CKD Guideline
+    </div>
+
+</div>
+
+<script>
+/* ── DATE ── */
+document.getElementById('dateLine').textContent =
+    new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+/* ── PARAMS URL ── */
+if (!window.location.search) {
+    const saved = sessionStorage.getItem('patientParams');
+    if (saved) window.location.replace(window.location.pathname + '?' + saved);
+}
+
+const p = new URLSearchParams(window.location.search);
+const dfg       = parseFloat(p.get('DFG'))    || 0;
+const rac       = parseFloat(p.get('RAC'))    || 0;
+const tas       = parseInt(p.get('TAS'), 10)  || 0;
+const tad       = parseInt(p.get('TAD'), 10)  || 0;
+const k         = parseFloat(p.get('K'));
+const hb        = parseFloat(p.get('Hb'));
+const ca        = parseFloat(p.get('Ca'));
+const pho       = parseFloat(p.get('Pho'));
+const bicar     = parseFloat(p.get('Bicar'));
+const pth       = parseFloat(p.get('PTH'));
+const vitd      = parseFloat(p.get('VitD'));
+const ferritine = parseFloat(p.get('Ferritine'));
+const uree      = parseFloat(p.get('Uree'));
+const urique    = parseFloat(p.get('Urique'));
+const dt2       = p.get('DT2') === 'oui';
+
+/* ── STADE & RAC ── */
+let stage, stageName, dfgRange;
+if      (dfg >= 90) { stage = 1;    stageName = 'Stade 1';   dfgRange = '≥ 90'; }
+else if (dfg >= 60) { stage = 2;    stageName = 'Stade 2';   dfgRange = '60–89'; }
+else if (dfg >= 45) { stage = '3A'; stageName = 'Stade 3A';  dfgRange = '45–59'; }
+else if (dfg >= 30) { stage = '3B'; stageName = 'Stade 3B';  dfgRange = '30–44'; }
+else if (dfg >= 15) { stage = 4;    stageName = 'Stade 4';   dfgRange = '15–29'; }
+else                { stage = 5;    stageName = 'Stade 5';   dfgRange = '< 15'; }
+
+const stade3plus = ['3A', '3B', 4, 5].includes(stage);
+
+const racClass  = rac < 3 ? 'A1' : (rac <= 30 ? 'A2' : 'A3');
+const racLabels = { A1: 'normale', A2: 'modérément augmentée', A3: 'sévèrement augmentée' };
+
+/* ── LIGNE STADE ── */
+document.getElementById('stadeLine').innerHTML =
+    `<span class="stade-chip">MRC ${stageName}</span>` +
+    `<span class="stade-sep">|</span>` +
+    `<span>DFG : <strong>${dfg}</strong> ml/min/1,73 m² (${dfgRange})</span>` +
+    `<span class="stade-sep">|</span>` +
+    `<span>RAC : <strong>${rac}</strong> mg/mmol — Classe <strong>${racClass}</strong> (${racLabels[racClass]})</span>` +
+    (dt2 ? `<span class="stade-sep">|</span><span>DT2 : <strong>Oui</strong></span>` : '');
+
+/* ── ALERTES avec objectifs ── */
+const alerts = [];
+
+if (tas > 130 || tad > 80) alerts.push({
+    label: 'Pression artérielle non contrôlée',
+    val: `${tas}/${tad} mmHg`,
+    obj: 'Cible &lt; 130/80 mmHg en consultation · &lt; 125/75 mmHg en automesure'
+});
+if (!isNaN(k) && k > 5.5) alerts.push({
+    label: 'Hyperkaliémie',
+    val: `K = ${k} mmol/L`,
+    obj: 'Cible K &lt; 5,5 mmol/L · Réévaluer IEC/ARA2, régime, résine chélatrice si persistance'
+});
+if (!isNaN(k) && k < 3.5) alerts.push({
+    label: 'Hypokaliémie',
+    val: `K = ${k} mmol/L`,
+    obj: 'Cible K ≥ 3,5 mmol/L · Supplémentation KCl, réévaluer diurétiques'
+});
+if (!isNaN(hb) && hb < 10) alerts.push({
+    label: 'Anémie',
+    val: `Hb = ${hb} g/dL`,
+    obj: 'Cible Hb entre 10 et 12 g/dL · Corriger carence martiale en priorité · ASE par néphrologue si nécessaire'
+});
+if (!isNaN(bicar) && bicar < 23) alerts.push({
+    label: 'Acidose métabolique',
+    val: `HCO₃⁻ = ${bicar} mmol/L`,
+    obj: 'Cible HCO₃⁻ ≥ 22 mmol/L · BICAFRES 1g : 3 à 6 g/j (ou eau de Vichy)'
+});
+if (!isNaN(ferritine) && ferritine < 100) alerts.push({
+    label: 'Carence martiale',
+    val: `Ferritine = ${ferritine}`,
+    obj: 'Cible ferritine > 200 µg/L et CST > 20% · Fer IV si DFG &lt; 30, per os sinon'
+});
+if (!isNaN(vitd) && vitd < 75) alerts.push({
+    label: 'Carence en vitamine D',
+    val: `VitD = ${vitd} nmol/L`,
+    obj: 'Cible ≥ 75 nmol/L · Colécalciférol (D3 native) per os'
+});
+if (!isNaN(pho) && pho > 1.45) alerts.push({
+    label: 'Hyperphosphatémie',
+    val: `Phosphate = ${pho} mmol/L`,
+    obj: 'Cible ≤ 1,45 mmol/L · Régime pauvre en phosphore · Chélateurs si insuffisant'
+});
+if (!isNaN(pth) && pth > 65) alerts.push({
+    label: 'Hyperparathyroïdie secondaire',
+    val: `PTH = ${pth} pg/mL`,
+    obj: 'Corriger VitD, Ca et phosphore en priorité · Cinacalcet ou VitD active (néphrologue)'
+});
+if (!isNaN(uree) && uree > 0.50) alerts.push({
+    label: 'Hyperurémie',
+    val: `Urée = ${uree} g/L`,
+    obj: 'Marqueur de progression MRC · Adapter les apports protéiques et surveiller l\'évolution'
+});
+if (!isNaN(urique) && urique > 535) alerts.push({
+    label: 'Hyperuricémie',
+    val: `Ac. urique = ${urique} mmol/L`,
+    obj: 'Cible &lt; 360 µmol/L si symptomatique · Allopurinol à adapter au DFG (éviter si DFG &lt; 15)'
+});
+if (!isNaN(ca) && ca < 2.20) alerts.push({
+    label: 'Hypocalcémie',
+    val: `Ca = ${ca} mmol/L`,
+    obj: 'Cible Ca ≥ 2,20 mmol/L · Supplémentation calcique ± VitD native ou active'
+});
+if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30)) alerts.push({
+    label: 'Indication iSGLT2 (Glifozine)',
+    val: '',
+    obj: 'Dapagliflozine 10 mg/j ou Empagliflozine 10 mg/j · Bénéfice réno-cardiovasculaire démontré'
+});
+
+/* ── CONFIG PAR STADE ── */
+const stageConfig = {
+    1: {
+        reminders: [
+            'Confirmer la chronicité : signe persistant > 3 mois',
+            'IEC ou ARA2 à dose maximale tolérée si albuminurie ≥ A2 (RAC ≥ 3 mg/mmol)',
+            'Évaluer les indications de dépistage (diabète, HTA, maladies systémiques...)',
+            rac >= 30 ? 'Haut risque cardiovasculaire (RAC ≥ A3) — Initier statine si LDL > 1,00 g/L, objectif < 0,70 g/L' : '',
+            'Cible tensionnelle < 125/75 mmHg en automesure',
+        ].filter(Boolean),
+        surveillance: [
+            { freq: 'Annuel', items: 'Créatinine + DFG · RAC · Exploration anomalie lipidique · Glycémie à jeun' }
+        ]
+    },
+    2: {
+        reminders: [
+            'Évaluer l\'indication à une consultation en néphrologie (drapeaux rouges)',
+            'IEC ou ARA2 à dose maximale tolérée si RAC ≥ 3 mg/mmol',
+            'Cible tensionnelle < 125/75 mmHg en automesure',
+            rac >= 30 ? 'Haut risque cardiovasculaire (RAC ≥ A3) — Objectif LDL < 0,70 g/L' : '',
+        ].filter(Boolean),
+        surveillance: [
+            { freq: 'Annuel', items: 'Créatinine + DFG · RAC · Exploration anomalie lipidique · Glycémie à jeun' }
+        ]
+    },
+    '3A': {
+        reminders: [
+            'Évaluer l\'indication à une consultation en néphrologie (drapeaux rouges)',
+            dfg < 48 ? 'Sérologie hépatite B ou vaccination (si DFG < 45)' : 'Prévoir sérologie hépatite B si DFG approche 45',
+            'Cible tensionnelle < 125/75 mmHg en automesure — IEC/ARA2 à dose maximale tolérée',
+            rac >= 3 ? 'Haut risque cardiovasculaire (RAC ≥ A2) — Objectif LDL < 0,70 g/L' : '',
+            'Contrôler kaliémie et créatinine 2–4 semaines après toute modification d\'IEC/ARA2',
+        ].filter(Boolean),
+        surveillance: [
+            { freq: 'Annuel', items: 'Créatinine + DFG · RAC · Exploration anomalie lipidique · Glycémie à jeun' }
+        ]
+    },
+    '3B': {
+        reminders: [
+            'Consultation en néphrologie recommandée',
+            'Vaccination hépatite B — Calendrier vaccinal similaire aux > 65 ans (DTPc, Pneumocoque, Zona)',
+            'Préservation du capital veineux : éviter ponctions sur les avant-bras',
+            'IEC/ARA2 à dose maximale tolérée',
+            ((dt2 && dfg >= 20) || rac >= 30) ? 'iSGLT2 à envisager (bénéfice réno et cardiovasculaire)' : '',
+            rac >= 3 ? 'Très haut risque cardiovasculaire — Objectif LDL < 0,55 g/L' : 'Haut risque cardiovasculaire — Objectif LDL < 0,70 g/L',
+        ].filter(Boolean),
+        surveillance: [
+            { freq: 'Semestriel', items: 'Créatinine + DFG · Na K Cl · Calcium – Phosphate · Bicarbonates · Albumine · RAC' },
+            { freq: 'Annuel',     items: '+ PTH · Hémogramme + Réticulocytes · Ferritine · EAL · Glycémie à jeun' }
+        ]
+    },
+    4: {
+        reminders: [
+            'Consultation en néphrologie indispensable',
+            'Vaccination hépatite B — Calendrier vaccinal renforcé',
+            'Préservation du capital veineux — Éviter toute ponction sur les avant-bras',
+            dfg >= 20 ? 'iSGLT2 : à envisager si DFG ≥ 20 — ne pas arrêter si déjà en cours' : 'iSGLT2 : ne pas introduire (DFG < 20) — maintenir si déjà en cours',
+            'Stratification du risque de dialyse : kidneyfailurerisk.com',
+            'Adapter la posologie des antibiotiques à la fonction rénale',
+            'Très haut risque cardiovasculaire — Statine si LDL > 0,70 g/L, objectif < 0,55 g/L',
+        ],
+        surveillance: [
+            { freq: 'Trimestriel', items: 'Créatinine + DFG · Urée · Na K Cl · Calcium – Phosphate · Albumine · Bicarbonates' },
+            { freq: 'Semestriel',  items: '+ Hémogramme + Réticulocytes · Ferritine · PTH · Phosphatases alcalines · RAC' },
+            { freq: 'Annuel',      items: '+ Vitamine D · EAL · Glycémie à jeun · Ac. Anti-HBs / Ag HBs' }
+        ]
+    },
+    5: {
+        reminders: [
+            'Suivi spécialisé en néphrologie',
+            'Vaccination hépatite B — Calendrier vaccinal renforcé',
+            'Préservation du capital veineux et gestion de la fistule artério-veineuse',
+            dfg >= 20 ? 'iSGLT2 : envisager si DFG ≥ 20 — ne pas arrêter si déjà en cours' : 'iSGLT2 : ne pas introduire — maintenir si déjà en cours',
+            'Évaluer la modalité de suppléance rénale (hémodialyse, DP, transplantation, traitement conservateur)',
+            'Adapter la posologie de tous les médicaments à la fonction rénale résiduelle',
+            'Très haut risque cardiovasculaire — Statine si LDL > 0,70 g/L, objectif < 0,55 g/L',
+        ],
+        surveillance: [
+            { freq: 'Mensuel',     items: 'Créatinine + DFG · Na K Calcium Phosphate · Bicarbonates · Albumine' },
+            { freq: 'Trimestriel', items: '+ Urée · Hémogramme + Réticulocytes · Ferritine · Phosphatases alcalines' },
+            { freq: 'Semestriel',  items: '+ PTH · RAC' },
+            { freq: 'Annuel',      items: '+ Vitamine D · EAL · Glycémie à jeun · Ac. Anti-HBs / Ag HBs' }
+        ]
+    }
+};
+
+const cfg = stageConfig[stage];
+
+/* ── RENDU HTML ── */
+const alertHTML = alerts.length > 0
+    ? alerts.map(a => `
+        <div class="alert-block">
+            <div class="alert-top">
+                <span class="alert-label">${a.label}</span>
+                ${a.val ? `<span class="alert-val">(${a.val})</span>` : ''}
+            </div>
+            <div class="alert-obj">${a.obj}</div>
+        </div>`).join('')
+    : `<p class="no-alert">Aucune anomalie détectée parmi les valeurs renseignées.</p>`;
+
+const survHTML = cfg.surveillance.map(s =>
+    `<div class="surv-freq">${s.freq}</div><div class="surv-items">${s.items}</div>`
+).join('');
+
+document.getElementById('content').innerHTML = `
+
+    <!-- ANOMALIES -->
+    <div class="section">
+        <div class="section-title">⚠ Anomalies détectées et objectifs</div>
+        ${alertHTML}
+    </div>
+
+    <!-- POINTS CLÉS -->
+    <div class="section">
+        <div class="section-title">📌 Points clés de prise en charge — ${stageName}</div>
+        <ul class="reminder-list">
+            ${cfg.reminders.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+    </div>
+
+    <!-- SURVEILLANCE -->
+    <div class="section">
+        <div class="section-title">📅 Bilan biologique de suivi — ${stageName}</div>
+        <div class="surv-grid">${survHTML}</div>
+    </div>
+
+`;
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maladie Rénale Chronique – G2 A3</title>
+<link rel="stylesheet" href="../css/shared.css">
+<style>
+
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, darkgreen, #0b6b0b);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* ===== CONTENEUR ===== */
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* ===== CARTES ===== */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* ===== MENU DÉROULANT ===== */
+details {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #0b6b0b;
+}
+
+summary {
+    background-color: #0b6b0b;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+summary:hover {
+    background-color: #095a09;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "▼";
+    position: absolute;
+    right: 20px;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+details ul {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    background-color: #f9f9f9;
+}
+
+details li {
+    margin-bottom: 10px;
+}
+
+/* ===== TITRES ===== */
+h3, h4 {
+    color: darkgreen;
+    margin-top: 0;
+}
+
+/* ===== ONGLET ===== */
+.tabs {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background: #e0e0e0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab:hover {
+    background: #cfcfcf;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.active-content {
+    display: block;
+}
+
+/* ===== ALERTES ===== */
+.alert-button {
+    display: none;
+    background-color: #fff3cd;
+    border-left: 6px solid #e65100;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.alert-button:hover {
+    background-color: #ffe8a1;
+}
+
+/* ===== ONGLET ACTIF ===== */
+.tab.active-tab {
+    background-color: #2e7d32;
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== LISTES ===== */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="site-nav">
+    <button class="nav-btn nav-btn-outline" onclick="window.history.back()">&#8592; Modifier les données</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">Accueil</button>
+    <button class="nav-btn" style="background-color:#4a148c;" onclick="goToFiche()">&#x1F4C4; Fiche PDF</button>
+</nav>
+
+<header>
+<h1>Maladie Rénale Chronique – G2 A3</h1>
+</header>
+
+<div class="container">
+
+<!-- À NE PAS OUBLIER -->
+<div class="card">
+<details>
+<summary>À NE PAS OUBLIER</summary>
+<ul>
+<li>
+<strong>Indication à consulter un néphrologue </strong>
+<br><br>
+<button onclick="window.location.assign('../Anomalies_Bio/solutions_orientation.html')"
+style="padding:6px 12px;background-color:#0b6b0b;color:white;border:none;border-radius:6px;cursor:pointer;">
+Voir les autres drapeaux rouges
+</button>
+</li>
+
+<li>
+<strong>Haut risque cardiovasculaire.</strong> 
+Seuil initiation de statines : LDLc &gt; 1,00 g/L – Objectif &lt; 0,70 g/L.
+</li>
+
+<li>
+Dépister les marqueurs de MRC
+(<a href="../index.html" style="color:darkgreen;font-weight:bold;">cf page d'accueil</a>)
+</li>
+</ul>
+</details>
+</div>
+
+<!-- SURVEILLANCE -->
+<div class="card">
+<h3>Surveillance biologique</h3>
+
+<div class="tabs">
+<div class="tab" onclick="showTab('annuel')">Suivi Annuel</div>
+</div>
+
+<div id="annuel" class="tab-content">
+<ul>
+<li>Créatinine + DFG</li>
+<li>Rapport albuminurie / créatininurie</li>
+<li>Exploration anomalie lipidique</li>
+<li>Glycémie à jeun</li>
+</ul>
+</div>
+</div>
+
+<!-- ALERTES -->
+<div class="card">
+<h3>Anomalies biologiques</h3>
+
+<button id="alertTAButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hypertension.html')">
+Pression artérielle non contrôlée
+</button>
+
+<button id="alertTTTButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hypertension.html')">
+Indication d'inhibiteur du SRA à dose maximale tolérée
+</button>
+
+<button id="alertHyperKButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hyperkaliemie.html')">
+Hyperkaliémie détectée
+</button>
+
+<button id="alertHypoKButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_hypokaliemie.html')">
+Hypokaliémie détectée
+</button>
+
+<button id="alertISGLT2Button" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_TTT.html')">
+Indication d'initiation ISGLT2
+</button>
+
+<button id="alerturiqueButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_acide_urique.html')">
+Hyperuricémie
+</button>
+
+<button id="alertanemieButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_anemie.html')">
+Anémie
+</button>
+
+<button id="alertacidoseButton" class="alert-button"
+onclick="window.location.assign('../Anomalies_Bio/solutions_acidose.html')">
+Acidose métabolique
+</button>
+
+        <button id="alertferritineButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_ferritine.html')" >
+            Carence Martiale
+        </button>
+
+        <button id="alertVitDButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_vitD.html')" >
+            Carence en vitamine D
+        </button>
+
+        <button id="alertCalcemieButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_hypocalcemie.html')">
+            Hypocalcémie
+        </button>
+
+        <button id="alertphosphateButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_hyperphosphatemie.html')">
+            Hyperphosphatémie
+        </button>
+
+        <button id="alertPTHButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_hyperPTH.html')" >
+            Hyperparathyroïdie
+        </button>
+
+        <button id="alertureeButton" class="alert-button"
+        onclick="window.location.assign('../Anomalies_Bio/solutions_uree.html')" >
+            hyperurémie
+        </button>
+
+<button id="alertAlbuminurieButton" class="alert-button" style="display:block"
+onclick="window.location.assign('../Anomalies_Bio/solutions_albuminurie.html')">
+Albuminurie significative (RAC ≥ 3 mg/mmol)
+</button>
+
+</div>
+
+<!-- MESURES -->
+<div class="card">
+<h3>Mesures de protection générales</h3>
+<ul>
+<li>Objectif tensionnel ≈ 125/75 mmHg</li>
+<li>Apports en chlorure de sodium &lt; 5-6g/jour</li>
+<li>Éviter médicaments néphrotoxiques</li>
+<li>Apport protéique ≈ 1,3 g/kg/j</li>
+<li>Arrêt du tabac</li>
+<li>Activité physique régulière</li>
+</ul>
+</div>
+
+</div>
+
+<script>
+
+function showTab(tabId) {
+document.querySelectorAll('.tab-content').forEach(content =>
+content.classList.remove('active-content'));
+document.getElementById(tabId).classList.add('active-content');
+}
+
+// Paramètres URL (fallback sessionStorage si rafraîchissement)
+if (!window.location.search) {
+    const saved = sessionStorage.getItem('patientParams');
+    if (saved) window.location.replace(window.location.pathname + '?' + saved);
+}
+const urlParams = new URLSearchParams(window.location.search);
+const systolique = parseInt(urlParams.get('TAS'));
+const diastolique = parseInt(urlParams.get('TAD'));
+const k = parseFloat(urlParams.get('K'));
+const dfg = parseFloat(urlParams.get('DFG')) || 0;
+const rac = parseFloat(urlParams.get('RAC')) || 0;
+const dt2 = urlParams.get('DT2') === 'oui';
+const urique = parseFloat(urlParams.get('Urique'));
+const hb = parseFloat(urlParams.get('Hb'));
+const bicar = parseFloat(urlParams.get('Bicar'));
+const ferritine = parseFloat(urlParams.get('Ferritine'));
+const vitd = parseFloat(urlParams.get('VitD'));
+const pho = parseFloat(urlParams.get('Pho'));
+const pth = parseFloat(urlParams.get('PTH'));
+const uree = parseFloat(urlParams.get('Uree'));
+const ca = parseFloat(urlParams.get('Ca'));
+
+if (systolique > 130 || diastolique > 80)
+document.getElementById('alertTAButton').style.display = 'block';
+
+if (k > 5.5)
+document.getElementById('alertHyperKButton').style.display = 'block';
+
+if (k < 3.5)
+document.getElementById('alertHypoKButton').style.display = 'block';
+
+if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30))
+document.getElementById('alertISGLT2Button').style.display = 'block';
+
+if ((dt2 && dfg >= 20 && rac >= 3) || (!dt2 && rac >= 30))
+document.getElementById('alertTTTButton').style.display = 'block';
+
+if (urique > 535)
+document.getElementById('alerturiqueButton').style.display = 'block';
+
+//Affiche le bouton si Hb < 10
+if (hb < 10)
+document.getElementById('alertanemieButton').style.display = 'block';
+
+//Affiche le bouton si bicar < 23
+if (bicar < 23)
+document.getElementById('alertacidoseButton').style.display = 'block';
+
+//Affiche le bouton si ferritine < 100
+if (ferritine < 100)
+document.getElementById('alertferritineButton').style.display = 'block';
+
+ //Affiche le bouton si VitD < 75
+if (vitd < 75)
+ document.getElementById('alertVitDButton').style.display = 'block';
+
+
+//Affiche le bouton si pho > 1.45
+if (pho > 1.45)
+document.getElementById('alertphosphateButton').style.display = 'block';
+
+
+//Affiche le bouton si pth > 65
+if (pth>65)
+document.getElementById('alertPTHButton').style.display = 'block';
+
+
+//Affiche le bouton si uree > 0,50
+if (uree>0.50)
+ document.getElementById('alertureeButton').style.display = 'block';
+
+// Affiche le bouton si la calcémie est inférieure à 2.20 mmol/L
+if (ca < 2.20)
+document.getElementById('alertCalcemieButton').style.display = 'block';
+
+</script>
+
+
+<script>
+function goToFiche() {
+    window.open('../fiche_patient.html' + window.location.search, '_blank');
+}
+</script>
+</body>
+</html>

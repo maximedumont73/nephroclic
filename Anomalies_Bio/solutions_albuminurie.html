@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Albuminurie - Maladie Rénale Chronique</title>
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            background-color: #1b5e20;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            font-size: 1em;
+            opacity: 0.85;
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+        }
+
+        section p {
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .medication-category {
+            background-color: #e8f5e9;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .medication-category h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        /* ===== TABLEAU ALBUMINURIE ===== */
+        .rac-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .rac-table th {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .rac-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            vertical-align: top;
+        }
+
+        .rac-table tr:nth-child(even) {
+            background-color: #f1f8f2;
+        }
+
+        /* ===== BADGE ALERTE ===== */
+        .badge-alerte {
+            display: inline-block;
+            background-color: #fff3cd;
+            border-left: 5px solid #e65100;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        /* ===== ACCORDÉONS ===== */
+        .accordion {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            padding: 15px 20px;
+            position: relative;
+            transition: 0.3s;
+            font-weight: bold;
+            font-size: 16px;
+            color: #1b5e20;
+        }
+
+        .accordion::after {
+            content: '\25BC';
+            font-size: 14px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: 0.3s;
+        }
+
+        .accordion.active::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ccc;
+            padding: 0 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .accordion-content p {
+            margin: 10px 0;
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            background-color: #1b5e20;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        footer a {
+            color: #a5d6a7;
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            section {
+                padding: 0 10px;
+            }
+
+            .accordion {
+                padding: 12px 15px;
+            }
+
+            .accordion-content {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="site-nav">
+    <button class="nav-btn nav-btn-outline" onclick="window.history.back()">&#8592; Retour</button>
+    <button class="nav-btn" onclick="window.location.href='../index.html'">Accueil</button>
+</nav>
+
+<header>
+    <h1>Prise en charge de l'Albuminurie dans la MRC</h1>
+    
+</header>
+
+<section>
+
+    <!-- RAPPEL CATEGORIES -->
+    <div class="medication-category">
+        <h3>Rappel : catégories d'albuminurie (RAC)</h3>
+        <table class="rac-table">
+            <tr>
+                <th>Catégorie</th>
+                <th>RAC (mg/mmol)</th>
+                <th>RAC (mg/g)</th>
+                <th>Signification</th>
+            </tr>
+            <tr>
+                <td><strong>A1</strong></td>
+                <td>&lt; 3</td>
+                <td>&lt; 30</td>
+                <td>Normale à légèrement augmentée</td>
+            </tr>
+            <tr>
+                <td><strong>A2</strong></td>
+                <td>3 – 30</td>
+                <td>30 – 300</td>
+                <td>Modérément augmentée</td>
+            </tr>
+            <tr>
+                <td><strong>A3</strong></td>
+                <td>&gt; 30</td>
+                <td>&gt; 300</td>
+                <td>Sévèrement augmentée</td>
+            </tr>
+        </table>
+        <p style="margin-top:12px;"><strong>Confirmer la persistance</strong> de l'albuminurie sur au moins 2 mesures à 3 mois d'intervalle.</p>
+        <p>L'albuminurie est un marqueur indépendant de progression de la MRC et de risque cardiovasculaire.</p>
+    </div>
+
+    <!-- OBJECTIFS -->
+    <div class="accordion">Objectifs de la prise en charge</div>
+    <div class="accordion-content">
+        <ul>
+            <li>Réduire l'albuminurie pour ralentir la progression de la MRC (cible : RAC &lt; 3 mg/mmol si possible, ou réduction d'au moins 30 % par rapport à la valeur initiale).</li>
+            <li>Réduire le risque cardiovasculaire associé à l'albuminurie.</li>
+            <li>Traiter la cause sous-jacente (diabète, hypertension, maladie glomérulaire...).</li>
+        </ul>
+        <div class="badge-alerte">⚠ RAC &gt; 30 mg/mmol : orientation vers le néphrologue.</div>
+    </div>
+
+    <!-- MESURES GENERALES -->
+    <div class="accordion">1. Mesures générales et hygiéno-diététiques</div>
+    <div class="accordion-content">
+        <p><strong>Restriction sodée ; contrôle tensionnel et glycémique ; arrêt du tabac ; activité physique.</strong> </p>
+        <p><strong>Apports protéiques :</strong> Prévention autour des régimes riches en protéines.</p>
+    </div>
+
+    <!-- IEC / ARA2 -->
+    <div class="accordion">2. Inhibiteurs du SRAA : IEC ou ARA II (1ère ligne)</div>
+    <div class="accordion-content">
+        <p><strong>Indication :</strong> première ligne de traitement antiprotéinurique chez tout patient MRC avec albuminurie ≥ A2 (RAC ≥ 3 mg/mmol), indépendamment du niveau tensionnel.</p>
+        <p><strong>Prescription à la dose maximale tolérée</strong> pour l'effet néphroprotecteur.</p>
+        <p>Corrélée à un ralentissement de la progression de la MRC.</p>
+    </div>
+
+    <!-- SGLT2 -->
+    <div class="accordion">3. Inhibiteurs de SGLT2 (Glifozines)</div>
+    <div class="accordion-content">
+        <p><strong>Indication selon KDIGO 2024 et HAS 2023 :</strong></p>
+        <ul>
+            <li>Diabète de type 2 + MRC : si RAC ≥ 3 mg/mmol et DFG ≥ 20 ml/min/1,73 m².</li>
+            <li>MRC sans diabète : si RAC ≥ 30 mg/mmol et DFG ≥ 20 ml/min/1,73 m².</li>
+        </ul>
+        <p><strong>Bénéfices :</strong> réduction de l'albuminurie, ralentissement de la progression de la MRC, réduction des événements cardiovasculaires majeurs et de l'insuffisance cardiaque.</p>
+        <p><strong>Maintenir le traitement</strong> si le DFG descend sous 20 ml/min/1,73 m² (ne pas introduire mais ne pas arrêter si déjà en cours).</p>
+        </div>
+
+    <!-- SURVEILLANCE -->
+    <div class="accordion">4. Surveillance de l'albuminurie</div>
+    <div class="accordion-content">
+        <p><strong>Rythme recommandé selon le stade :</strong></p>
+        <p>Toujours réaliser le RAC sur un <strong>échantillon urinaire du matin (première miction)</strong> </p>
+        <p>Facteurs pouvant fausser le RAC à la hausse : fièvre, activité physique intense, infection urinaire, poussée hypertensive. Recontrôler après normalisation.</p>
+        <p><strong>Réponse au traitement :</strong></p>
+        <ul>
+            <li>Contrôle du RAC à 3–6 mois après toute initiation ou modification thérapeutique.</li>
+            <li>Absence de réponse : reconsidérer l'adhérence, les apports sodés, et le bilan étiologique.</li>
+        </ul>
+    </div>
+
+    <!-- CAUSES A ELIMINER -->
+    <div class="accordion">5. Bilan étiologique et causes à ne pas manquer</div>
+    <div class="accordion-content">
+        <p>Avant d'attribuer l'albuminurie à la MRC habituelle (diabète, HTA), éliminer :</p>
+        <ul>
+            <li><strong>Protéinurie glomérulaire non sélective</strong> : syndrome néphrotique (albuminurie &gt; 300 mg/mmol, hypoalbuminémie, œdèmes) → avis néphrologue urgent.</li>
+            <li><strong>Gammapathie monoclonale :</strong> électrophorèse des protéines sériques et urinaires.</li>
+            <li><strong>Maladie systémique :</strong> lupus, amylose, vascularite (recherche AAN, ANCA si contexte évocateur).</li>
+        </ul>
+        <p>Toute albuminurie avec hématurie microscopique : avis néphrologique pour discuter biopsie.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>Sources : <a href="https://www.has-sante.fr/jcms/p_3237041/fr/guide-du-parcours-de-soins-maladie-renale-chronique-de-l-adulte-mrc" target="_blank">Guide parcours de soins MRC – HAS 2023</a> &amp;
+    <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank">KDIGO 2024 – CKD Guideline</a></p>
+</footer>
+
+<script>
+    const accordions = document.querySelectorAll('.accordion');
+    accordions.forEach(acc => {
+        acc.addEventListener('click', () => {
+            acc.classList.toggle('active');
+            const content = acc.nextElementSibling;
+            if (acc.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
